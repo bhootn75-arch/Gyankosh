@@ -1,0 +1,3165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ज्ञानकोश (GyanKosh) — भारत और दुनिया की प्रमाणित जानकारी, महापुरुषों की जीवनी, इतिहास, विज्ञान और सामान्य ज्ञान का प्रीमियम विकी पोर्टल।" />
+  <title>ज्ञानकोश (GyanKosh) — प्रीमियम विकी और नॉलेज पोर्टल</title>
+
+  <!-- Google AdSense Script (अप्रूवल के बाद ca-pub-XXXXXXXXXXXXXXXX की जगह अपनी ID डालें) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .nav-wrap {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 1.25rem; font-weight: 800; color: var(--primary); cursor: pointer;
+    }
+    .brand-badge {
+      font-size: 0.66rem; background: #dbeafe; color: #1e40af;
+      padding: 2px 7px; border-radius: 20px; font-weight: 700;
+    }
+    .search-box {
+      flex: 1; min-width: 200px; max-width: 420px; position: relative;
+    }
+    .search-box input {
+      width: 100%; padding: 9px 14px 9px 36px;
+      border: 1.5px solid var(--border); border-radius: 99px;
+      background: var(--surface-soft); font-size: 0.92rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--primary); background: #fff; }
+    .search-icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: 0.92rem;
+    }
+
+    /* Single-Line Auto-Adjust Nav Actions */
+    .nav-actions {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow: hidden;
+    }
+    .nav-actions .btn {
+      white-space: nowrap; flex-shrink: 1; min-width: 0;
+      padding: clamp(5px, 1vw, 8px) clamp(7px, 1.3vw, 12px);
+      font-size: clamp(0.68rem, 2.2vw, 0.86rem); gap: 4px;
+    }
+    @media (max-width: 768px) {
+      .nav-actions { width: 100%; justify-content: space-between; }
+      .nav-actions .btn {
+        flex: 1 1 auto; justify-content: center; padding: 6px 5px;
+        font-size: clamp(0.64rem, 2.7vw, 0.78rem);
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 14px;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.12s, background 0.2s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .notif-badge {
+      background: var(--danger); color: #fff; font-size: 0.68rem;
+      padding: 1px 5px; border-radius: 99px; font-weight: 700;
+    }
+
+    /* Mode Banner */
+    .mode-bar {
+      background: #eff6ff; color: #1e40af; border-bottom: 1px solid #bfdbfe;
+      text-align: center; font-size: 0.82rem; padding: 6px 12px; font-weight: 500;
+    }
+
+    /* Category Bar */
+    .cat-bar {
+      max-width: 1240px; width: 100%; margin: 14px auto 0; padding: 0 18px;
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; align-items: center;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-pill-wrap { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .cat-pill {
+      white-space: nowrap; padding: 7px 15px; border-radius: 99px;
+      background: #fff; border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-pill.active, .cat-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cat-mini-btn {
+      background: #fff; border: 1px solid var(--border); border-radius: 50%;
+      width: 24px; height: 24px; font-size: 0.7rem; cursor: pointer;
+      display: inline-grid; place-items: center;
+    }
+    .cat-mini-btn:hover { background: #fee2e2; border-color: #fca5a5; }
+    .cat-add-pill {
+      white-space: nowrap; padding: 7px 14px; border-radius: 99px;
+      background: #eff6ff; border: 1.5px dashed var(--primary);
+      color: var(--primary); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      transition: all 0.2s; flex-shrink: 0;
+    }
+    .cat-add-pill:hover { background: var(--primary); color: #fff; border-style: solid; }
+
+    /* Main Layout */
+    .container {
+      max-width: 1240px; width: 100%; margin: 18px auto 40px; padding: 0 18px;
+      display: grid; grid-template-columns: 1fr 310px; gap: 22px; align-items: start;
+      flex: 1;
+    }
+    @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+
+    /* AdSense Slot */
+    .ad-slot {
+      background: #ffffff; border: 1.5px dashed #cbd5e1; border-radius: var(--radius);
+      padding: 14px; text-align: center; color: #64748b; font-size: 0.82rem;
+      margin-bottom: 18px;
+    }
+    .ad-label {
+      display: inline-block; font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #94a3b8; margin-bottom: 4px;
+    }
+
+    /* Article Cards */
+    .article-list { display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .card:hover { border-color: #cbd5e1; }
+    .card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 0.8rem; color: var(--muted);
+    }
+    .tag {
+      background: #eff6ff; color: var(--primary); padding: 3px 10px;
+      border-radius: 6px; font-weight: 700; font-size: 0.76rem;
+    }
+    .practice-badge {
+      background: #fce7f3; color: #9d174d; padding: 3px 10px;
+      border-radius: 99px; font-weight: 700; font-size: 0.74rem;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .verified-badge {
+      background: #dcfce7; color: #166534; padding: 3px 9px;
+      border-radius: 99px; font-weight: 700; font-size: 0.74rem;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .admin-post-badge {
+      background: #ede9fe; color: #5b21b6; padding: 3px 9px;
+      border-radius: 99px; font-weight: 700; font-size: 0.74rem;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pending-badge {
+      background: #fef3c7; color: #92400e; padding: 3px 9px;
+      border-radius: 99px; font-weight: 700; font-size: 0.74rem;
+    }
+    .copyright-badge {
+      background: #fee2e2; color: #991b1b; padding: 3px 9px;
+      border-radius: 99px; font-weight: 700; font-size: 0.74rem;
+    }
+    .card-title {
+      font-size: 1.28rem; font-weight: 800; color: var(--text);
+      margin-bottom: 8px; cursor: pointer;
+    }
+    .card-title:hover { color: var(--primary); }
+    .card-excerpt {
+      color: #334155; font-size: 0.95rem; margin-bottom: 12px;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    /* Wiki Accordion Sections inside Read Modal */
+    .preview-notice {
+      background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;
+      padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .wiki-sections-wrap { margin: 18px 0; }
+    .wiki-sections-heading {
+      font-size: 0.95rem; font-weight: 800; color: var(--text);
+      margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border);
+    }
+    .wiki-acc-item {
+      border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 10px; overflow: hidden; background: #fff;
+    }
+    .wiki-acc-header {
+      width: 100%; text-align: left; background: var(--surface-soft);
+      border: none; padding: 12px 15px; font-size: 0.96rem; font-weight: 700;
+      color: var(--primary); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .wiki-acc-header:hover { background: #eff6ff; }
+    .wiki-acc-arrow { transition: transform 0.2s; font-size: 0.85rem; }
+    .wiki-acc-item.open .wiki-acc-arrow { transform: rotate(180deg); }
+    .wiki-acc-body {
+      display: none; padding: 14px 16px; border-top: 1px solid var(--border);
+      white-space: pre-wrap; font-size: 0.95rem; color: #1e293b; background: #fff;
+    }
+    .wiki-acc-item.open .wiki-acc-body { display: block; }
+
+    /* YouTube-Style Comments Section */
+    .comments-section { margin-top: 18px; padding-top: 16px; border-top: 2px solid var(--border); }
+    .comments-heading { font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: var(--text); }
+    .comment-form-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .comment-form-row input {
+      flex: 1; padding: 10px 14px; border: 1.5px solid var(--border);
+      border-radius: 99px; font-size: 0.92rem; outline: none;
+    }
+    .comment-form-row input:focus { border-color: var(--primary); }
+    .comment-item {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .comment-item.pinned { background: #eff6ff; border-color: #93c5fd; }
+    .pin-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      color: #1d4ed8; background: #dbeafe; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px;
+    }
+    .admin-reply-box {
+      margin-top: 8px; margin-left: 14px; padding: 8px 12px;
+      background: #ffffff; border-left: 3px solid var(--primary); border-radius: 8px; font-size: 0.88rem;
+    }
+
+    /* Textarea Fullscreen Wrapper & Icon */
+    .textarea-wrap { position: relative; width: 100%; }
+    .textarea-wrap textarea { padding-right: 44px; }
+    .fs-toggle-btn {
+      position: absolute; top: 8px; right: 8px; z-index: 10;
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 1px solid #cbd5e1; background: rgba(255, 255, 255, 0.95);
+      color: var(--primary); font-size: 1rem; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: background 0.15s, color 0.15s;
+    }
+    .fs-toggle-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .textarea-wrap.is-fullscreen {
+      position: fixed; inset: 0; z-index: 9999; background: #ffffff;
+      padding: 18px; display: flex; flex-direction: column;
+    }
+    .textarea-wrap.is-fullscreen textarea {
+      flex: 1; height: 100% !important; min-height: 100% !important;
+      font-size: 1.08rem; line-height: 1.75; padding: 16px 52px 16px 16px;
+      border: 2px solid var(--primary); border-radius: 12px; resize: none;
+    }
+    .textarea-wrap.is-fullscreen .fs-toggle-btn {
+      top: 26px; right: 26px; width: 38px; height: 38px;
+      background: var(--danger); color: #fff; border-color: var(--danger);
+    }
+
+    /* Section Builder inside Write/Edit Modal */
+    .section-builder-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin-bottom: 14px;
+    }
+    .section-builder-item {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 14px; margin-top: 12px; position: relative;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .section-builder-item.ps-builder-item {
+      border-color: #f9a8d4; background: #fdf2f8;
+    }
+    .sec-heading {
+      font-size: 1.06rem !important; font-weight: 700 !important;
+      padding: 12px 14px !important; border: 2px solid #bfdbfe !important;
+      background: #f8fbff !important; color: #0f172a !important; border-radius: 10px !important;
+    }
+    .sec-heading:focus {
+      border-color: var(--primary) !important; background: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .section-builder-item .textarea-wrap { margin-top: 10px; }
+    .section-builder-item textarea { min-height: 105px; }
+
+    /* Author Star Rating Box */
+    .author-rating-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
+      padding: 12px 16px; margin: 14px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .star-buttons { display: inline-flex; gap: 4px; align-items: center; }
+    .star-btn {
+      background: none; border: none; font-size: 1.45rem; cursor: pointer;
+      color: #cbd5e1; transition: transform 0.12s, color 0.15s; line-height: 1;
+    }
+    .star-btn.active, .star-btn:hover { color: #f59e0b; transform: scale(1.15); }
+    .author-star-badge { color: #d97706; font-weight: 700; margin-left: 4px; }
+
+    /* Notification Permission Prompt */
+    .notif-prompt-banner {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 500; width: calc(100% - 28px); max-width: 440px;
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
+      padding: 16px 18px; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18); display: none;
+    }
+    .notif-prompt-banner.show { display: block; }
+    .notif-prompt-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .notif-prompt-icon {
+      font-size: 1.6rem; background: #eff6ff; width: 44px; height: 44px;
+      border-radius: 12px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .notif-prompt-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    /* =========================================================================
+       📝 PRACTICE SET (QUIZ ENGINE) — PREMIUM 2-ROW TOP HEADER
+       ========================================================================= */
+    .ps-topbar {
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.06);
+    }
+    /* Row 1: Left = Question Count | Right = Countdown Timer */
+    .ps-topbar-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    /* Row 2: Left = Jump to Q | Center = Language Switch | Right = Submit */
+    .ps-topbar-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #bfdbfe;
+    }
+    .ps-topbar-row2 .btn {
+      white-space: nowrap;
+      padding: 6px 11px;
+      font-size: clamp(0.72rem, 2.3vw, 0.84rem);
+    }
+    .ps-timer {
+      font-size: 0.96rem; font-weight: 800; color: #dc2626;
+      background: #ffffff; padding: 4px 12px; border-radius: 99px;
+      border: 1.5px solid #fca5a5; white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(220, 38, 38, 0.1);
+    }
+    .ps-qnum {
+      font-size: 0.94rem; font-weight: 800; color: #1e40af;
+      background: #ffffff; padding: 4px 12px; border-radius: 99px;
+      border: 1.5px solid #93c5fd; white-space: nowrap;
+    }
+    .ps-jump-grid {
+      display: none; flex-wrap: wrap; gap: 6px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 14px;
+    }
+    .ps-jump-grid.open { display: flex; }
+    .ps-jump-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1.5px solid #cbd5e1; background: #fff;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .ps-jump-btn.current { border-color: var(--primary); background: #dbeafe; color: var(--primary); }
+    .ps-jump-btn.answered { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .ps-question-box {
+      background: #ffffff; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .ps-question-text {
+      font-size: 1.08rem; font-weight: 700; color: var(--text);
+      margin-bottom: 14px; white-space: pre-wrap;
+    }
+    .ps-options-list { display: flex; flex-direction: column; gap: 10px; }
+    .ps-option {
+      width: 100%; text-align: left; padding: 12px 14px;
+      border: 1.5px solid var(--border); border-radius: 11px;
+      background: var(--surface-soft); font-size: 0.96rem; font-weight: 600;
+      color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 10px;
+      transition: all 0.15s;
+    }
+    .ps-option:hover { border-color: var(--primary); background: #eff6ff; }
+    .ps-option.selected {
+      border-color: var(--primary); background: #dbeafe; color: #1e3a8a;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+    .ps-option.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .ps-option.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .ps-opt-label {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #ffffff; border: 1.5px solid #cbd5e1;
+      display: grid; place-items: center; font-size: 0.82rem; font-weight: 800; flex-shrink: 0;
+    }
+    .ps-nav-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .ps-result-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .ps-res-box {
+      padding: 14px 10px; border-radius: 12px; text-align: center;
+      border: 2px solid var(--border); background: var(--surface-soft);
+      cursor: pointer; transition: transform 0.12s, border-color 0.2s;
+    }
+    .ps-res-box:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .ps-res-box.active { border-color: var(--primary); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
+    .ps-res-num { font-size: 1.4rem; font-weight: 800; }
+    .ps-res-lbl { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .ps-exp-dropdown {
+      margin-top: 12px; border: 1px solid #bfdbfe; border-radius: 10px; overflow: hidden;
+    }
+    .ps-exp-btn {
+      width: 100%; text-align: left; padding: 10px 14px; border: none;
+      background: #eff6ff; color: #1e40af; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .ps-exp-body {
+      display: none; padding: 12px 14px; background: #ffffff;
+      border-top: 1px solid #bfdbfe; white-space: pre-wrap; font-size: 0.92rem; color: #1e293b;
+    }
+    .ps-exp-dropdown.open .ps-exp-body { display: block; }
+
+    /* Mobile Screen Practice Set & Final Result Review (95vw, 95dvh with clean side spacing so no text clips) */
+    @media (max-width: 768px) {
+      #practiceModal.modal-backdrop {
+        padding: 2.5dvh 2.5vw;
+        align-items: center;
+        justify-content: center;
+      }
+      #practiceModal .modal {
+        max-width: 95vw;
+        width: 95vw;
+        height: 95dvh;
+        max-height: 95dvh;
+        border-radius: 14px;
+        padding: 14px 14px 20px;
+      }
+      #practiceModal .modal-header {
+        padding: 0 2px 10px;
+        margin-bottom: 12px;
+      }
+      #practiceModal .ps-topbar {
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      #practiceModal .ps-jump-grid {
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      #practiceModal .ps-question-box {
+        border-radius: 12px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+      #practiceModal .ps-question-text {
+        padding: 0 2px;
+        word-break: break-word;
+      }
+      #practiceModal .ps-options-list {
+        gap: 9px;
+      }
+      #practiceModal .ps-option {
+        border-radius: 10px;
+        padding: 11px 12px;
+        word-break: break-word;
+      }
+      #practiceModal .ps-result-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      #practiceModal .ps-res-box {
+        padding: 11px 8px;
+        border-radius: 10px;
+      }
+      #practiceModal .ps-exp-dropdown {
+        border-radius: 10px;
+      }
+      #practiceModal .ps-exp-btn,
+      #practiceModal .ps-exp-body {
+        padding: 10px 12px;
+        word-break: break-word;
+      }
+    }
+
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .vote-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .vote-btn {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer;
+      font-size: 0.84rem; font-weight: 600; color: var(--text);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .vote-btn.liked { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .vote-btn.disliked { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+    /* Sidebar */
+    .sidebar-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .sidebar-box h3 { font-size: 1rem; margin-bottom: 12px; color: var(--text); }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-item {
+      background: var(--surface-soft); padding: 10px; border-radius: 10px;
+      text-align: center; border: 1px solid var(--border);
+    }
+    .stat-num { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.76rem; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      background: #ffffff; border-top: 1px solid var(--border);
+      padding: 32px 18px 20px; margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px;
+    }
+    @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; } }
+    .footer-title { font-size: 1.05rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .footer-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .footer-links a:hover { color: var(--primary); }
+    .footer-bottom {
+      max-width: 1240px; margin: 22px auto 0; padding-top: 14px;
+      border-top: 1px solid var(--border); text-align: center;
+      font-size: 0.82rem; color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 720px; max-height: 90vh;
+      overflow-y: auto; border-radius: 18px; padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); position: relative;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .close-btn {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 0.94rem; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+    .form-group textarea { min-height: 130px; resize: vertical; }
+
+    /* Admin Tabs & Firebase Upgrade Button */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-soft); font-weight: 600; cursor: pointer; font-size: 0.82rem;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .admin-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      margin-bottom: 12px; background: var(--surface-soft);
+    }
+    .admin-item.alert-box { border-color: #fca5a5; background: #fef2f2; }
+    .fb-sync-btn {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff; border: none; border-radius: 10px; padding: 8px 14px;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+    }
+    .fb-sync-btn:hover { opacity: 0.92; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 10000;
+      background: #0f172a; color: #fff; padding: 12px 18px;
+      border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none;
+    }
+    .toast.show { display: block; }
+    .article-full-body { white-space: pre-wrap; font-size: 1rem; color: #1e293b; margin: 14px 0; }
+    .empty-state {
+      text-align: center; padding: 40px 20px; background: #fff;
+      border-radius: var(--radius); border: 1px solid var(--border); color: var(--muted);
+    }
+    .info-text p { margin-bottom: 12px; color: #334155; font-size: 0.94rem; }
+    .info-text h4 { margin: 14px 0 6px; color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <!-- Notification Permission Prompt (Deny / Allow) -->
+  <div id="notifPrompt" class="notif-prompt-banner">
+    <div class="notif-prompt-top">
+      <div class="notif-prompt-icon">🔔</div>
+      <div>
+        <strong style="font-size:0.98rem; color:var(--text);">ज्ञानकोश से नए अपडेट्स पाएं?</strong>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:3px;">
+          नई और प्रमाणित जानकारियों का तुरंत नोटिफिकेशन पाने के लिए Allow पर क्लिक करें।
+        </p>
+      </div>
+    </div>
+    <div class="notif-prompt-actions">
+      <button class="btn btn-outline btn-sm" onclick="WikiApp.handleNotifChoice('deny')">Deny</button>
+      <button class="btn btn-primary btn-sm" onclick="WikiApp.handleNotifChoice('allow')">Allow</button>
+    </div>
+  </div>
+
+  <!-- Mode Status Bar -->
+  <div id="modeBar" class="mode-bar">
+    ⚡ डेमो मोड चालू है (लोकल टेस्टिंग) — लाइव करने के लिए कोड में अपना Firebase Config डालें।
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="WikiApp.resetFilters()">
+        <span>🌐 ज्ञानकोश</span>
+        <span class="brand-badge">PRO WIKI</span>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="गांधीजी, प्रैक्टिस सेट, इतिहास या देश-दुनिया खोजें..." />
+      </div>
+
+      <!-- Single-Line Auto-Adjusting Action Buttons -->
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="WikiApp.openWriteModal()">✍️ जानकारी</button>
+        <button class="btn btn-outline" onclick="WikiApp.openContactModal()">📞 संपर्क करें</button>
+        <button id="adminNavBtn" class="btn btn-warning" style="display:none;" onclick="WikiApp.openAdminModal()">
+          🛡️ एडमिन पैनल <span id="adminNotifCount" class="notif-badge">0</span>
+        </button>
+        <button id="authBtn" class="btn btn-outline" onclick="WikiApp.openAuthModal()">👤 लॉगिन</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Categories Bar -->
+  <div class="cat-bar" id="categoryBar"></div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section>
+      <!-- Top AdSense Banner -->
+      <div class="ad-slot">
+        <div class="ad-label">Advertisement (Google AdSense Top Banner)</div>
+        <div>यहाँ आपका 728x90 या Responsive AdSense विज्ञापन दिखेगा</div>
+      </div>
+
+      <!-- Articles Container -->
+      <div id="articleList" class="article-list"></div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside>
+      <div class="sidebar-box">
+        <h3>📊 वेबसाइट आंकड़े</h3>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-num" id="statPublished">0</div>
+            <div class="stat-lbl">सत्यापित लेख</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statLikes">0</div>
+            <div class="stat-lbl">कुल लाइक्स</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>🛡️ कॉपीराइट और गुणवत्ता नीति</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">
+          यहाँ केवल मौलिक और सही जानकारी ही स्वीकार की जाती है। किसी अन्य वेबसाइट से कॉपी की गई जानकारी पर तुरंत <strong>⚠️ कॉपीराइट अलर्ट</strong> एडमिन को भेजा जाता है।
+        </p>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>💬 सुझाव या शिकायत</h3>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+          वेबसाइट को बेहतर बनाने के लिए अपना फीडबैक दें।
+        </p>
+        <button class="btn btn-outline btn-sm" style="width:100%; justify-content:center;" onclick="WikiApp.openFeedbackModal()">
+          💬 फीडबैक भेजें
+        </button>
+      </div>
+
+      <!-- Sidebar AdSense -->
+      <div class="ad-slot" style="min-height: 250px; display:flex; flex-direction:column; justify-content:center;">
+        <div class="ad-label">Advertisement (Sidebar Ad)</div>
+        <div>Google AdSense 300x250 स्क्वायर एड स्लॉट</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">🌐 ज्ञानकोश (GyanKosh Pro Wiki)</div>
+        <p class="footer-desc">
+          ज्ञानकोश एक आधुनिक और सुरक्षित हिंदी नॉलेज पोर्टल है, जहाँ देश-दुनिया की खबरें, महापुरुषों की जीवनी, इतिहास, विज्ञान, सामान्य ज्ञान और प्रैक्टिस सेट उपलब्ध कराए जाते हैं।
+        </p>
+      </div>
+      <div>
+        <div class="footer-title">महत्वपूर्ण पेज</div>
+        <ul class="footer-links">
+          <li><a onclick="WikiApp.openInfoModal('about')">हमारे बारे में (About Us)</a></li>
+          <li><a onclick="WikiApp.openContactModal()">संपर्क करें (Contact Us)</a></li>
+          <li><a onclick="WikiApp.openFeedbackModal()">फीडबैक दें (Feedback)</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">कानूनी और नीतियाँ</div>
+        <ul class="footer-links">
+          <li><a onclick="WikiApp.openInfoModal('privacy')">गोपनीयता नीति (Privacy Policy)</a></li>
+          <li><a onclick="WikiApp.openInfoModal('disclaimer')">अस्वीकरण (Disclaimer)</a></li>
+          <li><a onclick="WikiApp.openInfoModal('terms')">नियम और शर्तें (Terms & Conditions)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="yearNow"></span> ज्ञानकोश (GyanKosh) — सर्वाधिकार सुरक्षित। किसी भी सामग्री की कॉपीराइट शिकायत के लिए तुरंत रिपोर्ट या संपर्क करें।
+    </div>
+  </footer>
+
+  <!-- 1. Read Article Modal -->
+  <div id="readModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="readTitle" style="font-size:1.3rem;">लेख शीर्षक</h2>
+        <button class="close-btn" onclick="WikiApp.closeModal('readModal')">✕</button>
+      </div>
+      <div id="readPreviewNotice" class="preview-notice" style="display:none;">
+        ⏳ यह जानकारी अभी एडमिन के रिव्यू में है। यदि इसमें कोई त्रुटि या कॉपीराइट समस्या दिखे, तो कृपया रिपोर्ट करें।
+      </div>
+      <div id="readMeta" class="card-meta"></div>
+      <div id="readBody" class="article-full-body"></div>
+
+      <!-- Expandable Sub-Headlines & Practice Sets -->
+      <div id="readSectionsArea" class="wiki-sections-wrap" style="display:none;"></div>
+
+      <!-- Author Star Rating -->
+      <div id="readAuthorRating" class="author-rating-box"></div>
+
+      <!-- In-Article AdSense -->
+      <div class="ad-slot" style="margin-top:16px;">
+        <div class="ad-label">Advertisement (In-Article Ad)</div>
+        <div>लेख के नीचे का Google AdSense स्लॉट</div>
+      </div>
+
+      <div class="card-footer" id="readFooter"></div>
+
+      <!-- YouTube-Style Comments Section -->
+      <div id="readCommentsArea" class="comments-section"></div>
+    </div>
+  </div>
+
+  <!-- 2. Write / Edit Modal (Sub-section + Practice Set inside Sub-headings) -->
+  <div id="writeModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="writeModalTitle">✍️ नई जानकारी साझा करें</h2>
+        <button class="close-btn" onclick="WikiApp.closeModal('writeModal')">✕</button>
+      </div>
+      <form id="articleForm">
+        <input type="hidden" id="editArticleId" value="" />
+
+        <div class="form-group">
+          <label>मुख्य शीर्षक (Title)</label>
+          <input type="text" id="artTitle" required maxlength="140" placeholder="उदा. महात्मा गांधी या संताली साहित्य" />
+        </div>
+        <div class="form-group">
+          <label>श्रेणी (Category)</label>
+          <select id="artCategory" required></select>
+        </div>
+
+        <div class="form-group">
+          <label>बेसिक जानकारी / परिचय (Basic Information)</label>
+          <div class="textarea-wrap">
+            <button type="button" class="fs-toggle-btn" onclick="WikiApp.toggleTextareaFullscreen(this)" title="फुल स्क्रीन चालू/बंद करें">⛶</button>
+            <textarea id="artContent" required maxlength="12000" placeholder="इस विषय की मुख्य और बेसिक जानकारी यहाँ लिखें..."></textarea>
+          </div>
+        </div>
+
+        <!-- Dynamic Sub-Headlines & Practice Sets Builder -->
+        <div class="section-builder-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong style="font-size:0.92rem;">📑 उप-शीर्षक / संबंधित जानकारियाँ और प्रैक्टिस सेट (वैकल्पिक)</strong>
+              <p style="font-size:0.78rem; color:var(--muted);">पूरा लेख पढ़ने पर नीचे दिखने वाले उप-शीर्षक या प्रैक्टिस सेट जोड़ें।</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="WikiApp.addSectionField()">+ नया सेक्शन जोड़ें</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="WikiApp.addPracticeSectionField()">+ नया प्रैक्टिस सेट जोड़ें</button>
+            </div>
+          </div>
+          <div id="sectionsContainer"></div>
+        </div>
+
+        <div class="form-group">
+          <label>स्रोत / संदर्भ (Source — वैकल्पिक)</label>
+          <input type="text" id="artSource" maxlength="200" placeholder="उदा. NCERT पुस्तक, संताली साहित्य आदि" />
+        </div>
+        <button type="submit" id="artSubmitBtn" class="btn btn-primary" style="width:100%; justify-content:center;">
+          🚀 पोस्ट करें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2B. Practice Set Engine Modal -->
+  <div id="practiceModal" class="modal-backdrop">
+    <div class="modal" style="max-width:760px;">
+      <div class="modal-header">
+        <h2 id="psModalTitle" style="font-size:1.18rem;">📝 प्रैक्टिस सेट</h2>
+        <button class="close-btn" onclick="WikiApp.closePracticeModal()">✕</button>
+      </div>
+      <div id="psModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 2C. Category Add / Edit Modal (Reliable on all mobile browsers & WebViews) -->
+  <div id="catManageModal" class="modal-backdrop" style="z-index: 260;">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h2 id="catManageTitle" style="font-size:1.15rem;">🏷️ कैटेगरी जोड़ें</h2>
+        <button class="close-btn" onclick="WikiApp.closeModal('catManageModal')">✕</button>
+      </div>
+      <form id="catManageForm">
+        <input type="hidden" id="editCatId" value="" />
+        <div class="form-group">
+          <label>कैटेगरी का नाम</label>
+          <input type="text" id="catNameInput" required maxlength="60" placeholder="जैसे: झारखंड जीके, भूगोल, खेलकूद, साहित्य..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+          💾 सेव करें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Report Modal -->
+  <div id="reportModal" class="modal-backdrop" style="z-index: 260;">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <h2>🚩 लेख / प्रश्न की रिपोर्ट करें</h2>
+        <button class="close-btn" onclick="WikiApp.closeModal('reportModal')">✕</button>
+      </div>
+      <form id="reportForm">
+        <input type="hidden" id="reportArticleId" />
+        <p id="reportArticleName" style="font-weight:700; margin-bottom:12px; color:var(--primary);"></p>
+        <div class="form-group">
+          <label>रिपोर्ट का प्रकार चुनें</label>
+          <select id="reportType" required>
+            <option value="wrong_info">❌ गलत जानकारी / गलत उत्तर (Wrong Info/Answer)</option>
+            <option value="copyright">© कॉपीराइट / दूसरी वेबसाइट से कॉपी किया गया (Copyright Alert)</option>
+            <option value="spam">🚫 स्पैम या अनुचित सामग्री</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>विस्तृत कारण</label>
+          <textarea id="reportReason" required maxlength="1000" style="min-height:100px;" placeholder="बताएं कि इसमें क्या गलती या कॉपीराइट समस्या है..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-danger" style="width:100%; justify-content:center;">
+          एडमिन को तुरंत अलर्ट भेजें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Contact Us Modal -->
+  <div id="contactModal" class="modal-backdrop">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-header">
+        <h2>📞 संपर्क करें (Contact Us)</h2>
+        <button class="close-btn" onclick="WikiApp.closeModal('contactModal')">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
+        किसी भी पूछताछ, विज्ञापन, कॉपीराइट शिकायत या सहायता के लिए हमें संदेश भेजें।
+      </p>
+      <form id="contactForm">
+        <div class="form-group">
+          <label>आपका नाम</label>
+          <input type="text" id="contactName" required maxlength="80" placeholder="अपना पूरा नाम लिखें" />
+        </div>
+        <div class="form-group">
+          <label>ईमेल पता</label>
+          <input type="email" id="contactEmail" required maxlength="120" placeholder="example@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>संदेश (Message)</label>
+          <textarea id="contactMsg" required maxlength="1500" style="min-height:100px;" placeholder="अपना संदेश विस्तार से लिखें..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+          📩 संदेश भेजें
+        </button>
+      </form>
+      <div id="userContactHistory" style="margin-top:18px;"></div>
+    </div>
+  </div>
+
+  <!-- 5. Feedback Modal -->
+  <div id="feedbackModal" class="modal-backdrop">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <h2>💬 वेबसाइट फीडबैक भेजें</h2>
+        <button class="close-btn" onclick="WikiApp.closeModal('feedbackModal')">✕</button>
+      </div>
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label>आपका सुझाव या शिकायत</label>
+          <textarea id="feedbackText" required maxlength="1000" style="min-height:110px;" placeholder="वेबसाइट को और बेहतर बनाने के लिए अपना सुझाव लिखें..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+          फीडबैक भेजें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Info Pages Modal -->
+  <div id="infoModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="infoModalTitle">जानकारी</h2>
+        <button class="close-btn" onclick="WikiApp.closeModal('infoModal')">✕</button>
+      </div>
+      <div id="infoModalBody" class="info-text"></div>
+    </div>
+  </div>
+
+  <!-- 7. Auth (Login) Modal -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h2>👤 अकाउंट लॉगिन</h2>
+        <button class="close-btn" onclick="WikiApp.closeModal('authModal')">✕</button>
+      </div>
+      <div id="authLoggedOutView">
+        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:12px;" onclick="WikiApp.loginWithGoogle()">
+          🔵 Google से लॉगिन करें
+        </button>
+        <div id="demoLoginArea" style="border-top:1px solid var(--border); padding-top:12px; margin-top:8px;">
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+            डेमो टेस्टिंग के लिए नीचे से कोई भी रोल चुनें:
+          </p>
+          <button class="btn btn-warning" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="WikiApp.demoLogin('admin')">
+            🛡️ एडमिन के रूप में लॉगिन करें (Demo)
+          </button>
+          <button class="btn btn-outline" style="width:100%; justify-content:center;" onclick="WikiApp.demoLogin('user')">
+            👤 सामान्य यूजर के रूप में लॉगिन करें (Demo)
+          </button>
+        </div>
+      </div>
+      <div id="authLoggedInView" style="display:none; text-align:center;">
+        <p style="font-size:1.05rem; font-weight:700;" id="profileName"></p>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;" id="profileEmail"></p>
+        <button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="WikiApp.logout()">
+          लॉगआउट करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Admin Panel Modal -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal" style="max-width:900px;">
+      <div class="modal-header">
+        <h2>🛡️ एडमिन मॉडरेशन और सिक्योरिटी पैनल</h2>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button id="fbSyncBtn" class="fb-sync-btn" onclick="WikiApp.syncAllToFirebase()" title="सभी पोस्ट और डेटा को Firebase में सुरक्षित अपडेट करें">
+            ☁️⬆️ Firebase अपडेट
+          </button>
+          <button class="close-btn" onclick="WikiApp.closeModal('adminModal')">✕</button>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="WikiApp.switchAdminTab('pending', this)">⏳ पेंडिंग (<span id="tabPendingCount">0</span>)</button>
+        <button class="tab-btn" onclick="WikiApp.switchAdminTab('categories', this)">🏷️ कैटेगरी (<span id="tabCatCount">0</span>)</button>
+        <button class="tab-btn" onclick="WikiApp.switchAdminTab('copyright', this)">⚠️ कॉपीराइट अलर्ट (<span id="tabCopyrightCount">0</span>)</button>
+        <button class="tab-btn" onclick="WikiApp.switchAdminTab('reports', this)">🚩 रिपोर्ट्स (<span id="tabReportsCount">0</span>)</button>
+        <button class="tab-btn" onclick="WikiApp.switchAdminTab('all', this)">📚 सभी लेख (<span id="tabAllCount">0</span>)</button>
+        <button class="tab-btn" onclick="WikiApp.switchAdminTab('messages', this)">📩 संपर्क व फीडबैक (<span id="tabMsgCount">0</span>)</button>
+      </div>
+      <div id="adminContentArea"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Main Application Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc,
+      query, orderBy, serverTimestamp, arrayUnion, arrayRemove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // 🔧 STEP 1: यहाँ अपना FIREBASE CONFIG और ADMIN EMAIL डालें
+    // =========================================================================
+    const ADMIN_EMAIL = "your-admin-email@gmail.com"; // <-- यहाँ अपना असली Gmail डालें
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+
+    let auth = null, db = null, googleProvider = null;
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      googleProvider = new GoogleAuthProvider();
+      document.getElementById("modeBar").style.display = "none";
+      document.getElementById("demoLoginArea").style.display = "none";
+    }
+
+    function esc(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // 📝 PRACTICE SET PARSER (Q: / A) B) C) D) / Ans: / Exp:)
+    // =========================================================================
+    function parsePracticeSet(rawText = "") {
+      const blocks = rawText.trim().split(/(?:^|\n)\s*Q:\s*/i).filter(b => b.trim());
+      const questions = [];
+
+      for (const block of blocks) {
+        const lines = block.split(/\r?\n/);
+        let qText = "";
+        const opts = ["", "", "", ""];
+        let ansIndex = 0;
+        let expLines = [];
+        let mode = "q";
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) continue;
+
+          if (/^A\)\s*/i.test(line)) { mode = "a"; opts[0] = line.replace(/^A\)\s*/i, "").trim(); }
+          else if (/^B\)\s*/i.test(line)) { mode = "b"; opts[1] = line.replace(/^B\)\s*/i, "").trim(); }
+          else if (/^C\)\s*/i.test(line)) { mode = "c"; opts[2] = line.replace(/^C\)\s*/i, "").trim(); }
+          else if (/^D\)\s*/i.test(line)) { mode = "d"; opts[3] = line.replace(/^D\)\s*/i, "").trim(); }
+          else if (/^Ans:\s*/i.test(line)) {
+            mode = "ans";
+            const val = line.replace(/^Ans:\s*/i, "").trim().toUpperCase();
+            if (val === "1" || val === "A") ansIndex = 0;
+            else if (val === "2" || val === "B") ansIndex = 1;
+            else if (val === "3" || val === "C") ansIndex = 2;
+            else if (val === "4" || val === "D") ansIndex = 3;
+          }
+          else if (/^Exp:\s*/i.test(line)) {
+            mode = "exp";
+            expLines.push(line.replace(/^Exp:\s*/i, "").trim());
+          }
+          else {
+            if (mode === "q") qText += (qText ? "\n" : "") + line;
+            else if (mode === "exp") expLines.push(line);
+          }
+        }
+
+        if (qText && opts.every(o => o)) {
+          questions.push({
+            q: qText,
+            options: opts,
+            correctIndex: ansIndex,
+            exp: expLines.join("\n")
+          });
+        }
+      }
+      return questions;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Copyright Detector
+    let wasLargeTextPasted = false;
+    document.getElementById("artContent").addEventListener("paste", (e) => {
+      const pasted = (e.clipboardData || window.clipboardData).getData("text");
+      if (pasted && pasted.length > 120) wasLargeTextPasted = true;
+    });
+
+    function detectCopyrightRisk(text) {
+      const reasons = [];
+      const lower = text.toLowerCase();
+      if (wasLargeTextPasted) reasons.push("लेख में बड़ा हिस्सा कॉपी-पेस्ट किया गया है");
+      if (/©|copyright|all rights reserved|सर्वाधिकार सुरक्षित/i.test(text)) reasons.push("लेख में कॉपीराइट चिह्न (© / Copyright) मिला है");
+      if (/https?:\/\/|www\.|wikipedia\.org/i.test(lower)) reasons.push("लेख में बाहरी वेबसाइट या विकिपीडिया का लिंक मिला है");
+      return reasons;
+    }
+
+    function getAuthorRatingStats(article) {
+      const map = article.authorRatings || {};
+      const values = Object.values(map);
+      if (!values.length) return { avg: 0, count: 0 };
+      const sum = values.reduce((acc, v) => acc + Number(v || 0), 0);
+      return { avg: (sum / values.length).toFixed(1), count: values.length };
+    }
+
+    const DEFAULT_CATEGORY_NAMES = [
+      "देश और दुनिया",
+      "जीवनी (महापुरुष)",
+      "इतिहास",
+      "विज्ञान",
+      "करंट अफेयर्स",
+      "स्वास्थ्य और पोषण",
+      "तकनीक",
+      "सामान्य ज्ञान"
+    ];
+
+    function normalizeCategories(list) {
+      if (!Array.isArray(list) || !list.length) {
+        return DEFAULT_CATEGORY_NAMES.map((name, i) => ({
+          id: "cat_def_" + i, name, authorUid: "admin_demo", authorName: "एडमिन", status: "approved"
+        }));
+      }
+      return list.map((item, i) => {
+        if (typeof item === "string") {
+          return { id: "cat_str_" + i, name: item, authorUid: "admin_demo", authorName: "एडमिन", status: "approved" };
+        }
+        return {
+          id: String(item.id || ("cat_norm_" + i)),
+          name: String(item.name || ""),
+          authorUid: String(item.authorUid || "admin_demo"),
+          authorName: String(item.authorName || "एडमिन"),
+          status: item.status === "pending" ? "pending" : "approved"
+        };
+      });
+    }
+
+    const state = {
+      user: null,
+      categories: normalizeCategories(DEFAULT_CATEGORY_NAMES),
+      articles: [],
+      reports: [],
+      copyrightAlerts: [],
+      feedbacks: [],
+      contacts: [],
+      selectedCategory: "सभी",
+      searchQuery: "",
+      activeAdminTab: "pending"
+    };
+
+    // Active Practice Set Session State
+    const psState = {
+      articleId: null,
+      sectionIdx: -1,
+      title: "",
+      allParsed: [],
+      questions: [],
+      answers: {},
+      currentIdx: 0,
+      lang: "hi",
+      timeLeft: 0,
+      timerId: null,
+      submitted: false,
+      jumpOpen: false,
+      reviewFilter: "all",
+      reviewList: [],
+      reviewIdx: 0
+    };
+
+    const PS_LABELS = {
+      hi: {
+        setupTitle: "टेस्ट सेटिंग्स (Test Setup)",
+        totalAvail: "कुल उपलब्ध प्रश्न",
+        qCountLbl: "प्रश्नों की संख्या चुनें",
+        timeLbl: "समय सेट करें (मिनट में)",
+        startBtn: "🚀 प्रैक्टिस सेट शुरू करें",
+        qNum: "प्रश्न",
+        jumpBtn: "🔢 Jump to Q",
+        prev: "⬅️ पिछला",
+        next: "अगला ➡️",
+        report: "🚩 रिपोर्ट",
+        submit: "✅ सबमिट",
+        langSwitch: "🌐 हिन्दी / EN",
+        resultTitle: "🏆 फाइनल रिजल्ट (Final Result)",
+        totalMarks: "कुल अंक",
+        totalQ: "कुल प्रश्न",
+        rightQ: "सही प्रश्न",
+        wrongQ: "गलत प्रश्न",
+        skipQ: "छोड़े गए प्रश्न",
+        clickHint: "किसी भी बॉक्स पर क्लिक करके उसके सभी प्रश्न एक-एक करके देखें:",
+        showExp: "💡 व्याख्या देखें (Explanation)",
+        yourAns: "आपका उत्तर",
+        correctAns: "सही उत्तर",
+        notAttempted: "छोड़ा गया (Skipped)",
+        retake: "🔄 फिर से टेस्ट दें (नए क्रम में)",
+        noQInBox: "इस श्रेणी में कोई प्रश्न नहीं है।"
+      },
+      en: {
+        setupTitle: "Test Setup",
+        totalAvail: "Total Available Questions",
+        qCountLbl: "Number of Questions",
+        timeLbl: "Set Time (in Minutes)",
+        startBtn: "🚀 Start Practice Set",
+        qNum: "Question",
+        jumpBtn: "🔢 Jump to Q",
+        prev: "⬅️ Previous",
+        next: "Next ➡️",
+        report: "🚩 Report",
+        submit: "✅ Submit",
+        langSwitch: "🌐 EN / हिन्दी",
+        resultTitle: "🏆 Final Result",
+        totalMarks: "Total Marks",
+        totalQ: "Total Questions",
+        rightQ: "Right Questions",
+        wrongQ: "Wrong Questions",
+        skipQ: "Skipped Questions",
+        clickHint: "Click any box above to view those questions one by one:",
+        showExp: "💡 Show Explanation",
+        yourAns: "Your Answer",
+        correctAns: "Correct Answer",
+        notAttempted: "Skipped",
+        retake: "🔄 Retake Test (Shuffled)",
+        noQInBox: "No questions in this category."
+      }
+    };
+
+    // =========================================================================
+    // 💾 DEMO STORAGE
+    // =========================================================================
+    const SAMPLE_PRACTICE_RAW = `Q: कराम चुमावड़ा सेरेंञ ओकोय ओल आकादाय?
+A) पनचानन माण्डी 'कोयल'
+B) सारदा प्रसाद किस्कु
+C) डॉ. माँझी रामदास टुडू 'रेसका'
+D) पाउल जुझार सोरेन
+Ans: 3
+Exp: पनचानन माण्डी 'कोयल' दो कोकोय बुढ़ही ओल आकादाय।
+सारदा प्रसाद किस्कु दो माराङो: ओल आकादाय।
+कराम चुमावड़ा सेरेंञ दो डॉ. माँझी रामदास टुडू 'रेसका' ओल आकादाय।
+पाउल जुझार सोरेन दो आतू दा: मा गोडो गोडो ओल आकादाय।
+
+Q: आतू दा: मा गोडो गोडो ओकोय ओल आकादाय?
+A) पाउल जुझार सोरेन
+B) हरिहर हाँसदा:
+C) गोमस्ता प्रसाद सोरेन
+D) बारिलाल टुडू
+Ans: 1
+Exp: आतू दा: मा गोडो गोडो दो पाउल जुझार सोरेन ओल आकादाय।
+हरिहर हाँसदा: दो कुङकुरूबुद् ओल आकादाय।
+गोमस्ता प्रसाद सोरेन दो सुक-दुक ओल आकादाय।
+बारिलाल टुडू दो सोरोस गुन ओल आकादाय।
+
+Q: कोकोय बुढ़ही ओकोय ओल आकादाय?
+A) साकला सोरेन एडवोकेट
+B) योशदा मुर्मू
+C) बादल चंद्र मुर्मू 'क्लावडमुन'
+D) पनचानन माण्डी 'कोयल'
+Ans: 4
+Exp: साकला सोरेन एडवोकेट दो सुतु: सुमुङ भा़री ओल आकादाय।
+योशदा मुर्मू दो तिरला होपोन ओल आकादाय।
+बादल चंद्र मुर्मू 'क्लावडमुन' दो साँवहेंत् ओल आकादाय।
+कोकोय बुढ़ही दो पनचानन माण्डी 'कोयल' ओल आकादाय।`;
+
+    const DEMO_KEY = "gyankosh_demo_v9";
+    function loadDemoData() {
+      const raw = localStorage.getItem(DEMO_KEY);
+      if (raw) return JSON.parse(raw);
+      const seed = {
+        categories: normalizeCategories(DEFAULT_CATEGORY_NAMES),
+        articles: [
+          {
+            id: "art_santali_1",
+            title: "संताली साहित्य और प्रमुख रचनाकार",
+            category: "सामान्य ज्ञान",
+            content: "संताली साहित्य अत्यंत समृद्ध है। इसमें डॉ. माँझी रामदास टुडू 'रेसका', पाउल जुझार सोरेन, सारदा प्रसाद किस्कु और पनचानन माण्डी 'कोयल' जैसे महान लेखकों का अमूल्य योगदान रहा है। नीचे दिए गए प्रैक्टिस सेट से आप अपनी तैयारी जाँच सकते हैं।",
+            sections: [
+              {
+                type: "practice_set",
+                heading: "संताली साहित्य प्रैक्टिस सेट — 01",
+                rawQuestions: SAMPLE_PRACTICE_RAW
+              }
+            ],
+            source: "संताली साहित्य संग्रह",
+            authorName: "एडमिन (आधिकारिक)",
+            authorUid: "admin_demo",
+            isAdminPost: true,
+            status: "approved",
+            likedBy: ["u1", "u2"],
+            dislikedBy: [],
+            authorRatings: { u1: 5 },
+            comments: [],
+            createdAt: Date.now() - 10000
+          },
+          {
+            id: "art_gandhi",
+            title: "महात्मा गांधी (गांधीजी): जीवन परिचय",
+            category: "जीवनी (महापुरुष)",
+            content: "महात्मा गांधी का जन्म 2 अक्टूबर 1869 को गुजरात के पोरबंदर में हुआ था। उनका पूरा नाम मोहनदास करमचंद गांधी था। उन्हें भारत का 'राष्ट्रपिता' और प्यार से 'बापू' कहा जाता है। उन्होंने सत्य और अहिंसा के मार्ग पर चलकर भारत को ब्रिटिश शासन से आज़ादी दिलाई।",
+            sections: [
+              {
+                type: "section",
+                heading: "गांधीजी द्वारा चलाए गए सभी प्रमुख आंदोलन",
+                body: "1. चंपारण सत्याग्रह (1917): बिहार के चंपारण में नील की खेती करने वाले किसानों के पक्ष में पहला सत्याग्रह।\n2. खेड़ा सत्याग्रह (1918): गुजरात के किसानों के कर माफी के लिए आंदोलन।\n3. असहयोग आंदोलन (1920): ब्रिटिश वस्तुओं और संस्थाओं का शांतिपूर्ण बहिष्कार।\n4. दांडी मार्च / सविनय अवज्ञा आंदोलन (1930): नमक कानून तोड़ने के लिए साबरमती से दांडी तक ऐतिहासिक यात्रा।\n5. भारत छोड़ो आंदोलन (1942): अंग्रेजों के खिलाफ 'करो या मरो' के नारे के साथ अंतिम बड़ा आंदोलन।"
+              },
+              {
+                type: "section",
+                heading: "गांधीजी की विदेश यात्राएँ",
+                body: "• इंग्लैंड यात्रा (1888): कानून (बैरिस्टर) की पढ़ाई करने के लिए लंदन गए।\n• दक्षिण अफ्रीका यात्रा (1893 - 1915): दादा अब्दुल्ला का केस लड़ने गए और वहाँ रंगभेद के खिलाफ 21 वर्षों तक संघर्ष किया। 9 जनवरी 1915 को भारत लौटे (प्रवासी भारतीय दिवस)।\n• लंदन गोलमेज सम्मेलन (1931): दूसरे गोलमेज सम्मेलन में भारतीय राष्ट्रीय कांग्रेस के प्रतिनिधि के रूप में भाग लिया।"
+              }
+            ],
+            source: "भारतीय स्वतंत्रता इतिहास (NCERT)",
+            authorName: "एडमिन (आधिकारिक)",
+            authorUid: "admin_demo",
+            isAdminPost: true,
+            status: "approved",
+            likedBy: ["u1", "u2", "u3"],
+            dislikedBy: [],
+            authorRatings: { u1: 5, u2: 5 },
+            comments: [
+              {
+                id: "cmt_1",
+                authorName: "राहुल कुमार",
+                authorUid: "u1",
+                text: "बहुत ही शानदार और सटीक जानकारी दी गई है। धन्यवाद!",
+                pinned: true,
+                adminReply: "धन्यवाद राहुल जी! ऐसे ही जुड़े रहिए।",
+                createdAt: Date.now() - 500000
+              }
+            ],
+            createdAt: Date.now() - 100000000
+          }
+        ],
+        reports: [],
+        copyrightAlerts: [],
+        feedbacks: [],
+        contacts: []
+      };
+      localStorage.setItem(DEMO_KEY, JSON.stringify(seed));
+      return seed;
+    }
+    function saveDemoData() {
+      localStorage.setItem(DEMO_KEY, JSON.stringify({
+        categories: state.categories,
+        articles: state.articles,
+        reports: state.reports,
+        copyrightAlerts: state.copyrightAlerts,
+        feedbacks: state.feedbacks,
+        contacts: state.contacts
+      }));
+    }
+
+    // =========================================================================
+    // 🔐 PERMISSION HELPERS
+    // =========================================================================
+    function isAdmin() {
+      if (!state.user) return false;
+      return state.user.email === ADMIN_EMAIL || state.user.role === "admin";
+    }
+
+    function canUserModifyArticle(article) {
+      if (!state.user || !article) return false;
+      if (isAdmin()) return true;
+      if (article.isAdminPost) return false;
+      if (article.status === "approved") return false;
+      return article.authorUid === state.user.uid;
+    }
+
+    // एडमिन सभी कैटेगरी एडिट/डिलीट कर सकता है; यूजर सिर्फ अपनी पेंडिंग कैटेगरी (पब्लिश होने के बाद नहीं)
+    function canUserModifyCategory(cat) {
+      if (!state.user || !cat) return false;
+      if (isAdmin()) return true;
+      if (cat.status === "approved") return false;
+      return cat.authorUid === state.user.uid;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3500);
+    }
+
+    async function saveCategoriesToStorage() {
+      const cleanList = state.categories.map((c, i) => ({
+        id: String(c.id || ("cat_" + Date.now() + "_" + i)),
+        name: String(c.name || ""),
+        authorUid: String(c.authorUid || "admin_demo"),
+        authorName: String(c.authorName || "एडमिन"),
+        status: c.status === "pending" ? "pending" : "approved"
+      }));
+      state.categories = cleanList;
+      if (isFirebaseConfigured) {
+        try {
+          await setDoc(doc(db, "settings", "categories"), { list: cleanList });
+        } catch (err) {
+          showToast("⚠️ Firebase सेव त्रुटि: " + err.message);
+        }
+      } else {
+        saveDemoData();
+      }
+    }
+
+    async function fetchAllData() {
+      if (!isFirebaseConfigured) {
+        const d = loadDemoData();
+        state.categories = normalizeCategories(d.categories);
+        state.articles = d.articles || [];
+        state.reports = d.reports || [];
+        state.copyrightAlerts = d.copyrightAlerts || [];
+        state.feedbacks = d.feedbacks || [];
+        state.contacts = d.contacts || [];
+      } else {
+        const artSnap = await getDocs(query(collection(db, "articles"), orderBy("createdAt", "desc")));
+        state.articles = artSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        try {
+          const catDoc = await getDoc(doc(db, "settings", "categories"));
+          if (catDoc.exists() && Array.isArray(catDoc.data().list) && catDoc.data().list.length) {
+            state.categories = normalizeCategories(catDoc.data().list);
+          }
+        } catch (e) {}
+
+        if (state.user) {
+          try {
+            const ctSnap = await getDocs(query(collection(db, "contacts"), orderBy("createdAt", "desc")));
+            state.contacts = ctSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          } catch (e) {}
+        }
+
+        if (isAdmin()) {
+          const [repSnap, cpSnap, fbSnap] = await Promise.all([
+            getDocs(query(collection(db, "reports"), orderBy("createdAt", "desc"))),
+            getDocs(query(collection(db, "copyrightAlerts"), orderBy("createdAt", "desc"))),
+            getDocs(query(collection(db, "feedbacks"), orderBy("createdAt", "desc")))
+          ]);
+          state.reports = repSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          state.copyrightAlerts = cpSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          state.feedbacks = fbSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        }
+      }
+      renderUI();
+    }
+
+    // =========================================================================
+    // 🎨 RENDERING CATEGORIES & UI (एडमिन को सभी कैटेगरी पर सीधे एडिट/डिलीट बटन)
+    // =========================================================================
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      const select = document.getElementById("artCategory");
+      const currentSelectVal = select.value;
+
+      const visibleCats = state.categories;
+
+      let barHtml = `<button class="cat-pill ${state.selectedCategory === 'सभी' ? 'active' : ''}" data-cat="सभी">सभी विषय</button>`;
+      if (state.user) {
+        barHtml += `<button class="cat-pill ${state.selectedCategory === 'मेरे लेख' ? 'active' : ''}" data-cat="मेरे लेख">📝 मेरे लेख</button>`;
+      }
+
+      visibleCats.forEach(cat => {
+        // एडमिन लॉगिन पर सभी कैटेगरी एडिटेबल/डिलीटेबल हैं; यूजर के लिए सिर्फ अपनी पेंडिंग कैटेगरी
+        const canModifyCat = canUserModifyCategory(cat);
+        barHtml += `
+          <span class="cat-pill-wrap">
+            <button class="cat-pill ${state.selectedCategory === cat.name ? 'active' : ''}" data-cat="${esc(cat.name)}">${esc(cat.name)}</button>
+            ${canModifyCat ? `
+              <button type="button" class="cat-mini-btn" title="कैटेगरी एडिट करें" onclick="WikiApp.openEditCategoryModal('${esc(cat.id)}')">✏️</button>
+              <button type="button" class="cat-mini-btn" title="कैटेगरी डिलीट करें" onclick="WikiApp.deleteCategory('${esc(cat.id)}')">🗑️</button>
+            ` : ""}
+          </span>
+        `;
+      });
+
+      barHtml += `<button type="button" class="cat-add-pill" onclick="WikiApp.openAddCategoryModal()">+ कैटेगरी जोड़ें</button>`;
+      bar.innerHTML = barHtml;
+
+      select.innerHTML = visibleCats.map(cat => `<option value="${esc(cat.name)}">${esc(cat.name)}</option>`).join("");
+      if (currentSelectVal && visibleCats.some(c => c.name === currentSelectVal)) {
+        select.value = currentSelectVal;
+      }
+    }
+
+    function renderUI() {
+      const authBtn = document.getElementById("authBtn");
+      const adminNavBtn = document.getElementById("adminNavBtn");
+
+      if (state.user) {
+        authBtn.textContent = `👤 ${state.user.displayName.split(" ")[0]}`;
+        document.getElementById("authLoggedOutView").style.display = "none";
+        document.getElementById("authLoggedInView").style.display = "block";
+        document.getElementById("profileName").textContent = state.user.displayName;
+        document.getElementById("profileEmail").textContent = state.user.email;
+      } else {
+        authBtn.textContent = "👤 लॉगिन";
+        if (state.selectedCategory === "मेरे लेख") state.selectedCategory = "सभी";
+        document.getElementById("authLoggedOutView").style.display = "block";
+        document.getElementById("authLoggedInView").style.display = "none";
+      }
+
+      renderCategories();
+
+      if (isAdmin()) {
+        adminNavBtn.style.display = "inline-flex";
+        const pendingArticles = state.articles.filter(a => a.status === "pending").length;
+        const pendingCats = state.categories.filter(c => c.status === "pending").length;
+        const openReports = state.reports.filter(r => r.status === "open").length;
+        const openCopyright = state.copyrightAlerts.filter(c => c.status === "open").length;
+        const totalMsgs = state.contacts.length + state.feedbacks.length;
+
+        const totalPendingAlerts = pendingArticles + pendingCats + openReports + openCopyright;
+        const badgeEl = document.getElementById("adminNotifCount");
+        badgeEl.textContent = totalPendingAlerts;
+        badgeEl.style.display = totalPendingAlerts > 0 ? "inline-block" : "none";
+
+        document.getElementById("tabPendingCount").textContent = pendingArticles + pendingCats;
+        document.getElementById("tabCatCount").textContent = state.categories.length;
+        document.getElementById("tabCopyrightCount").textContent = openCopyright;
+        document.getElementById("tabReportsCount").textContent = openReports;
+        document.getElementById("tabAllCount").textContent = state.articles.length;
+        document.getElementById("tabMsgCount").textContent = totalMsgs;
+      } else {
+        adminNavBtn.style.display = "none";
+      }
+
+      const uid = state.user?.uid;
+      const visibleArticles = state.articles;
+
+      const filtered = visibleArticles.filter(a => {
+        const matchCat = state.selectedCategory === "सभी"
+          ? true
+          : state.selectedCategory === "मेरे लेख"
+            ? (uid && a.authorUid === uid)
+            : a.category === state.selectedCategory;
+
+        const q = state.searchQuery.toLowerCase();
+        const inSections = (a.sections || []).some(s =>
+          (s.heading || "").toLowerCase().includes(q) || (s.body || "").toLowerCase().includes(q)
+        );
+        const matchSearch = !q || a.title.toLowerCase().includes(q) || (a.content || "").toLowerCase().includes(q) || inSections;
+        return matchCat && matchSearch;
+      });
+
+      const approvedList = state.articles.filter(a => a.status === "approved");
+      document.getElementById("statPublished").textContent = approvedList.length;
+      const totalLikes = state.articles.reduce((sum, a) => sum + (a.likedBy?.length || 0), 0);
+      document.getElementById("statLikes").textContent = totalLikes;
+
+      const listEl = document.getElementById("articleList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state"><h3>कोई लेख नहीं मिला</h3><p>आप इस विषय पर पहली जानकारी लिखकर योगदान दे सकते हैं।</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(a => {
+        const likes = a.likedBy?.length || 0;
+        const dislikes = a.dislikedBy?.length || 0;
+        const isLiked = uid && a.likedBy?.includes(uid);
+        const isDisliked = uid && a.dislikedBy?.includes(uid);
+        const canModify = canUserModifyArticle(a);
+        const rStats = getAuthorRatingStats(a);
+        const psCount = (a.sections || []).filter(s => s.type === "practice_set").length;
+
+        return `
+          <article class="card">
+            <div class="card-meta">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="tag">${esc(a.category)}</span>
+                ${psCount > 0 ? `<span class="practice-badge">📝 प्रैक्टिस सेट (${psCount})</span>` : ""}
+                ${a.isAdminPost ? `<span class="admin-post-badge">🛡️ आधिकारिक एडमिन</span>` : ""}
+                ${a.status === "approved"
+                  ? `<span class="verified-badge">✅ सत्यापित</span>`
+                  : `<span class="pending-badge">⏳ एडमिन रिव्यू में</span>`
+                }
+              </div>
+              <span>
+                लेखक: <strong>${esc(a.authorName)}</strong>
+                ${rStats.count > 0 ? `<span class="author-star-badge">⭐ ${rStats.avg}</span>` : ""}
+              </span>
+            </div>
+            <h2 class="card-title" onclick="WikiApp.openReadModal('${esc(a.id)}')">${esc(a.title)}</h2>
+            <p class="card-excerpt">${esc(a.content || "")}</p>
+            <div class="card-footer">
+              <div class="vote-group">
+                <button class="vote-btn ${isLiked ? 'liked' : ''}" onclick="WikiApp.vote('${esc(a.id)}', 'like')">👍 ${likes}</button>
+                <button class="vote-btn ${isDisliked ? 'disliked' : ''}" onclick="WikiApp.vote('${esc(a.id)}', 'dislike')">👎 ${dislikes}</button>
+              </div>
+              <div class="vote-group">
+                <button class="btn btn-outline btn-sm" onclick="WikiApp.openReadModal('${esc(a.id)}')">पूरा पढ़ें</button>
+                <button class="btn btn-outline btn-sm" onclick="WikiApp.openReportModal('${esc(a.id)}')">🚩 रिपोर्ट</button>
+                ${canModify ? `
+                  <button class="btn btn-primary btn-sm" onclick="WikiApp.editArticle('${esc(a.id)}')">✏️ एडिट</button>
+                  <button class="btn btn-danger btn-sm" onclick="WikiApp.deleteArticle('${esc(a.id)}')">🗑️ डिलीट</button>
+                ` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAdminContent() {
+      const area = document.getElementById("adminContentArea");
+
+      if (state.activeAdminTab === "pending") {
+        const pendingArts = state.articles.filter(a => a.status === "pending");
+        const pendingCats = state.categories.filter(c => c.status === "pending");
+
+        if (!pendingArts.length && !pendingCats.length) {
+          area.innerHTML = `<p style="color:var(--muted);">🎉 कोई भी नया लेख या कैटेगरी रिव्यू के लिए पेंडिंग नहीं है।</p>`;
+          return;
+        }
+
+        const catPendingHtml = pendingCats.map(c => `
+          <div class="admin-item" style="border-color:#93c5fd; background:#eff6ff;">
+            <div class="card-meta">
+              <strong>🏷️ नई कैटेगरी: ${esc(c.name)}</strong>
+              <span>बनाने वाला: <strong>${esc(c.authorName || "यूजर")}</strong></span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button class="btn btn-success btn-sm" onclick="WikiApp.approveCategory('${esc(c.id)}')">✅ पब्लिश करें</button>
+              <button class="btn btn-primary btn-sm" onclick="WikiApp.openEditCategoryModal('${esc(c.id)}')">✏️ एडिट करें</button>
+              <button class="btn btn-danger btn-sm" onclick="WikiApp.deleteCategory('${esc(c.id)}')">🗑️ डिलीट करें</button>
+            </div>
+          </div>
+        `).join("");
+
+        const artPendingHtml = pendingArts.map(a => `
+          <div class="admin-item ${a.copyrightFlag ? 'alert-box' : ''}">
+            <div class="card-meta">
+              <div>
+                <span class="tag">${esc(a.category)}</span>
+                ${a.copyrightFlag ? `<span class="copyright-badge">⚠️ कॉपीराइट संदिग्ध</span>` : ""}
+              </div>
+              <span>भेजने वाला: <strong>${esc(a.authorName)}</strong></span>
+            </div>
+            <h3 style="margin-bottom:6px;">${esc(a.title)}</h3>
+            <p style="font-size:0.9rem; margin-bottom:8px; white-space:pre-wrap;">${esc(a.content)}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-success btn-sm" onclick="WikiApp.approveArticle('${esc(a.id)}')">✅ सही है — पब्लिश करें</button>
+              <button class="btn btn-primary btn-sm" onclick="WikiApp.editArticle('${esc(a.id)}')">✏️ एडिट करें</button>
+              <button class="btn btn-danger btn-sm" onclick="WikiApp.deleteArticle('${esc(a.id)}')">🗑️ डिलीट करें</button>
+            </div>
+          </div>
+        `).join("");
+
+        area.innerHTML = catPendingHtml + artPendingHtml;
+      }
+
+      else if (state.activeAdminTab === "categories") {
+        area.innerHTML = `
+          <div style="margin-bottom:12px;">
+            <button class="btn btn-primary btn-sm" onclick="WikiApp.openAddCategoryModal()">+ नई कैटेगरी जोड़ें</button>
+          </div>
+          ${state.categories.map(c => `
+            <div class="admin-item">
+              <div class="card-meta">
+                <strong>🏷️ ${esc(c.name)}</strong>
+                <span>
+                  ${c.status === "approved"
+                    ? `<span class="verified-badge">✅ पब्लिश (एडमिन एडिटेबल)</span>`
+                    : `<span class="pending-badge">⏳ पेंडिंग (बनाने वाला: ${esc(c.authorName || "यूजर")})</span>`
+                  }
+                </span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                ${c.status === "pending" ? `<button class="btn btn-success btn-sm" onclick="WikiApp.approveCategory('${esc(c.id)}')">✅ पब्लिश करें</button>` : ""}
+                <button class="btn btn-primary btn-sm" onclick="WikiApp.openEditCategoryModal('${esc(c.id)}')">✏️ एडिट करें</button>
+                <button class="btn btn-danger btn-sm" onclick="WikiApp.deleteCategory('${esc(c.id)}')">🗑️ डिलीट करें</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      }
+
+      else if (state.activeAdminTab === "copyright") {
+        const alerts = state.copyrightAlerts.filter(c => c.status === "open");
+        if (!alerts.length) {
+          area.innerHTML = `<p style="color:var(--muted);">✅ अभी कोई कॉपीराइट अलर्ट नहीं है।</p>`;
+          return;
+        }
+        area.innerHTML = alerts.map(c => `
+          <div class="admin-item alert-box">
+            <div class="card-meta">
+              <strong style="color:var(--danger);">⚠️ कॉपीराइट अलर्ट: ${esc(c.articleTitle)}</strong>
+              <span>स्रोत: ${esc(c.detectedBy)}</span>
+            </div>
+            <p style="font-size:0.92rem; margin:8px 0 12px;"><strong>विवरण:</strong> ${esc(c.reason)}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-danger btn-sm" onclick="WikiApp.deleteArticle('${esc(c.articleId)}', null, '${esc(c.id)}')">🗑️ कॉपीराइट लेख तुरंत डिलीट करें</button>
+              <button class="btn btn-primary btn-sm" onclick="WikiApp.editArticle('${esc(c.articleId)}')">✏️ लेख जाँचें / एडिट करें</button>
+              <button class="btn btn-outline btn-sm" onclick="WikiApp.resolveCopyright('${esc(c.id)}')">सुरक्षित है (अलर्ट हटाएं)</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      else if (state.activeAdminTab === "reports") {
+        const reports = state.reports.filter(r => r.status === "open");
+        if (!reports.length) {
+          area.innerHTML = `<p style="color:var(--muted);">✅ अभी कोई गलत जानकारी की रिपोर्ट नहीं है।</p>`;
+          return;
+        }
+        area.innerHTML = reports.map(r => `
+          <div class="admin-item">
+            <div class="card-meta">
+              <strong style="color:var(--danger);">🚩 रिपोर्टेड: ${esc(r.articleTitle)}</strong>
+              <span>रिपोर्टर: ${esc(r.reporterName)}</span>
+            </div>
+            <p style="font-size:0.92rem; margin:8px 0 12px;"><strong>कारण:</strong> ${esc(r.reason)}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="WikiApp.editArticle('${esc(r.articleId)}')">✏️ एडिट कर सही करें</button>
+              <button class="btn btn-danger btn-sm" onclick="WikiApp.deleteArticle('${esc(r.articleId)}', '${esc(r.id)}')">🗑️ डिलीट करें</button>
+              <button class="btn btn-outline btn-sm" onclick="WikiApp.dismissReport('${esc(r.id)}')">रिपोर्ट बंद करें</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      else if (state.activeAdminTab === "all") {
+        if (!state.articles.length) {
+          area.innerHTML = `<p style="color:var(--muted);">वेबसाइट पर अभी कोई लेख नहीं है।</p>`;
+          return;
+        }
+        area.innerHTML = state.articles.map(a => `
+          <div class="admin-item">
+            <div class="card-meta">
+              <div>
+                <span class="tag">${esc(a.category)}</span>
+                ${a.isAdminPost ? `<span class="admin-post-badge">एडमिन पोस्ट</span>` : `<span>यूजर: ${esc(a.authorName)}</span>`}
+              </div>
+              <span>स्थिति: <strong>${a.status === "approved" ? "✅ पब्लिश" : "⏳ पेंडिंग"}</strong></span>
+            </div>
+            <h4 style="margin-bottom:8px;">${esc(a.title)}</h4>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="WikiApp.editArticle('${esc(a.id)}')">✏️ एडिट करें</button>
+              <button class="btn btn-danger btn-sm" onclick="WikiApp.deleteArticle('${esc(a.id)}')">🗑️ डिलीट करें</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      else {
+        const contactHtml = state.contacts.map(c => `
+          <div class="admin-item">
+            <div class="card-meta"><strong>📩 संपर्क: ${esc(c.name)} (${esc(c.email)})</strong></div>
+            <p style="font-size:0.9rem; margin-bottom:8px;">${esc(c.message)}</p>
+            ${c.adminReply ? `<div class="admin-reply-box"><strong>🛡️ आपका रिप्लाई:</strong> ${esc(c.adminReply)}</div>` : ""}
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <input type="text" id="reply_input_${esc(c.id)}" placeholder="इस संदेश का रिप्लाई लिखें..." value="${esc(c.adminReply || "")}" style="flex:1; padding:7px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem;" />
+              <button class="btn btn-primary btn-sm" onclick="WikiApp.replyContact('${esc(c.id)}')">↩️ रिप्लाई भेजें</button>
+            </div>
+          </div>
+        `).join("");
+
+        const fbHtml = state.feedbacks.map(f => `
+          <div class="admin-item">
+            <div class="card-meta"><strong>💬 फीडबैक: ${esc(f.userName)}</strong></div>
+            <p style="font-size:0.9rem;">${esc(f.message)}</p>
+          </div>
+        `).join("");
+
+        area.innerHTML = (contactHtml || fbHtml)
+          ? (contactHtml + fbHtml)
+          : `<p style="color:var(--muted);">अभी कोई संपर्क संदेश या फीडबैक नहीं है।</p>`;
+      }
+    }
+
+    // =========================================================================
+    // 📝 PRACTICE SET ENGINE (SETUP -> TEST -> RESULT & REVIEW)
+    // =========================================================================
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function stopPracticeTimer() {
+      if (psState.timerId) {
+        clearInterval(psState.timerId);
+        psState.timerId = null;
+      }
+    }
+
+    function renderPracticeSetup() {
+      const L = PS_LABELS[psState.lang];
+      const maxQ = psState.allParsed.length;
+      const defaultTime = Math.max(1, Math.ceil(maxQ * 1));
+      document.getElementById("psModalTitle").textContent = "📝 " + psState.title;
+      document.getElementById("psModalBody").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <strong>${L.setupTitle}</strong>
+          <button type="button" class="btn btn-outline btn-sm" onclick="WikiApp.switchPracticeLang()">${L.langSwitch}</button>
+        </div>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">
+          ${L.totalAvail}: <strong>${maxQ}</strong>
+        </p>
+        <div class="form-group">
+          <label>${L.qCountLbl} (1 - ${maxQ})</label>
+          <input type="number" id="psNumQ" min="1" max="${maxQ}" value="${maxQ}" />
+        </div>
+        <div class="form-group">
+          <label>${L.timeLbl}</label>
+          <input type="number" id="psTimeMin" min="1" max="180" value="${defaultTime}" />
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;" onclick="WikiApp.startPracticeTest()">
+          ${L.startBtn}
+        </button>
+      `;
+    }
+
+    function renderPracticeQuestion() {
+      const L = PS_LABELS[psState.lang];
+      const qObj = psState.questions[psState.currentIdx];
+      const total = psState.questions.length;
+      const selectedIdx = psState.answers[psState.currentIdx];
+      const optLabels = ["A", "B", "C", "D"];
+
+      document.getElementById("psModalBody").innerHTML = `
+        <div class="ps-topbar">
+          <!-- पहली लाइन: बाईं तरफ प्रश्नों की संख्या और दाईं तरफ टाइमर -->
+          <div class="ps-topbar-row1">
+            <span class="ps-qnum">${L.qNum} ${psState.currentIdx + 1} / ${total}</span>
+            <span class="ps-timer" id="psTimerDisplay">⏱️ ${formatTimer(psState.timeLeft)}</span>
+          </div>
+          <!-- दूसरी लाइन: बाईं तरफ Jump to Q, बीच में Language Switch और दाईं तरफ Submit -->
+          <div class="ps-topbar-row2">
+            <button type="button" class="btn btn-outline btn-sm" onclick="WikiApp.toggleJumpGrid()">${L.jumpBtn}</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="WikiApp.switchPracticeLang()">${L.langSwitch}</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="WikiApp.submitPracticeTest()">${L.submit}</button>
+          </div>
+        </div>
+
+        <div id="psJumpGrid" class="ps-jump-grid ${psState.jumpOpen ? 'open' : ''}">
+          ${psState.questions.map((_, i) => `
+            <button type="button" class="ps-jump-btn ${i === psState.currentIdx ? 'current' : ''} ${psState.answers[i] !== undefined ? 'answered' : ''}" onclick="WikiApp.jumpToQuestion(${i})">
+              ${i + 1}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="ps-question-box">
+          <div class="ps-question-text">${psState.currentIdx + 1}. ${esc(qObj.q)}</div>
+          <div class="ps-options-list">
+            ${qObj.options.map((opt, idx) => `
+              <button type="button" class="ps-option ${selectedIdx === idx ? 'selected' : ''}" onclick="WikiApp.selectPracticeOption(${idx})">
+                <span class="ps-opt-label">${optLabels[idx]}</span>
+                <span>${esc(opt)}</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Left: Previous | Middle: Report | Right: Next -->
+          <div class="ps-nav-row">
+            <button type="button" class="btn btn-outline btn-sm" ${psState.currentIdx === 0 ? 'disabled style="opacity:0.5;"' : ''} onclick="WikiApp.movePracticeQ(-1)">
+              ${L.prev}
+            </button>
+            <button type="button" class="btn btn-warning btn-sm" onclick="WikiApp.reportPracticeQuestion()">
+              ${L.report}
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" ${psState.currentIdx === total - 1 ? 'disabled style="opacity:0.5;"' : ''} onclick="WikiApp.movePracticeQ(1)">
+              ${L.next}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPracticeResult() {
+      const L = PS_LABELS[psState.lang];
+      const total = psState.questions.length;
+      let right = 0, wrong = 0, skipped = 0;
+
+      psState.questions.forEach((q, i) => {
+        const ans = psState.answers[i];
+        if (ans === undefined) skipped++;
+        else if (ans === q.correctIndex) right++;
+        else wrong++;
+      });
+
+      const marks = right;
+      const optLabels = ["A", "B", "C", "D"];
+      const list = psState.reviewList;
+      let reviewHtml = "";
+
+      if (list.length === 0) {
+        reviewHtml = `<p style="text-align:center; color:var(--muted); padding:16px;">${L.noQInBox}</p>`;
+      } else {
+        const item = list[psState.reviewIdx];
+        const qObj = item.qObj;
+        const userAns = item.userAns;
+        reviewHtml = `
+          <div class="ps-question-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.85rem; color:var(--muted);">
+              <strong>${L.qNum} ${item.origIdx + 1} (${psState.reviewIdx + 1} / ${list.length})</strong>
+              <button type="button" class="btn btn-outline btn-sm" onclick="WikiApp.switchPracticeLang()">${L.langSwitch}</button>
+            </div>
+            <div class="ps-question-text">${esc(qObj.q)}</div>
+            <div class="ps-options-list">
+              ${qObj.options.map((opt, idx) => {
+                let cls = "";
+                if (idx === qObj.correctIndex) cls = "correct";
+                else if (idx === userAns && userAns !== qObj.correctIndex) cls = "wrong";
+                return `
+                  <div class="ps-option ${cls}" style="cursor:default;">
+                    <span class="ps-opt-label">${optLabels[idx]}</span>
+                    <span>${esc(opt)}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div style="margin-top:10px; font-size:0.86rem; display:flex; gap:14px; flex-wrap:wrap;">
+              <span><strong>${L.yourAns}:</strong> ${userAns !== undefined ? optLabels[userAns] : L.notAttempted}</span>
+              <span style="color:#16a34a;"><strong>${L.correctAns}:</strong> ${optLabels[qObj.correctIndex]}</span>
+            </div>
+
+            ${qObj.exp ? `
+              <div class="ps-exp-dropdown">
+                <button type="button" class="ps-exp-btn" onclick="this.closest('.ps-exp-dropdown').classList.toggle('open')">
+                  <span>${L.showExp}</span>
+                  <span>▼</span>
+                </button>
+                <div class="ps-exp-body">${esc(qObj.exp)}</div>
+              </div>
+            ` : ""}
+
+            <div class="ps-nav-row">
+              <button type="button" class="btn btn-outline btn-sm" ${psState.reviewIdx === 0 ? 'disabled style="opacity:0.5;"' : ''} onclick="WikiApp.moveReviewQ(-1)">
+                ${L.prev}
+              </button>
+              <button type="button" class="btn btn-warning btn-sm" onclick="WikiApp.reportPracticeQuestion(${item.origIdx})">
+                ${L.report}
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" ${psState.reviewIdx === list.length - 1 ? 'disabled style="opacity:0.5;"' : ''} onclick="WikiApp.moveReviewQ(1)">
+                ${L.next}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("psModalBody").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:1.1rem;">${L.resultTitle}</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="WikiApp.switchPracticeLang()">${L.langSwitch}</button>
+        </div>
+
+        <div class="ps-result-grid">
+          <div class="ps-res-box ${psState.reviewFilter === 'marks' ? 'active' : ''}" onclick="WikiApp.filterPracticeReview('all')">
+            <div class="ps-res-num" style="color:var(--primary);">${marks} / ${total}</div>
+            <div class="ps-res-lbl">${L.totalMarks}</div>
+          </div>
+          <div class="ps-res-box ${psState.reviewFilter === 'all' ? 'active' : ''}" onclick="WikiApp.filterPracticeReview('all')">
+            <div class="ps-res-num">${total}</div>
+            <div class="ps-res-lbl">${L.totalQ}</div>
+          </div>
+          <div class="ps-res-box ${psState.reviewFilter === 'right' ? 'active' : ''}" onclick="WikiApp.filterPracticeReview('right')">
+            <div class="ps-res-num" style="color:var(--success);">${right}</div>
+            <div class="ps-res-lbl">${L.rightQ}</div>
+          </div>
+          <div class="ps-res-box ${psState.reviewFilter === 'wrong' ? 'active' : ''}" onclick="WikiApp.filterPracticeReview('wrong')">
+            <div class="ps-res-num" style="color:var(--danger);">${wrong}</div>
+            <div class="ps-res-lbl">${L.wrongQ}</div>
+          </div>
+          <div class="ps-res-box ${psState.reviewFilter === 'skipped' ? 'active' : ''}" onclick="WikiApp.filterPracticeReview('skipped')">
+            <div class="ps-res-num" style="color:var(--warning);">${skipped}</div>
+            <div class="ps-res-lbl">${L.skipQ}</div>
+          </div>
+        </div>
+
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">${L.clickHint}</p>
+        ${reviewHtml}
+
+        <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:10px;" onclick="WikiApp.openPracticeSetup('${esc(psState.articleId)}', ${psState.sectionIdx})">
+          ${L.retake}
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // 📄 STATIC INFO PAGES
+    // =========================================================================
+    const INFO_PAGES = {
+      about: {
+        title: "🌐 हमारे बारे में (About Us)",
+        html: `<p><strong>ज्ञानकोश (GyanKosh Pro Wiki)</strong> एक आधुनिक और विश्वसनीय हिंदी ज्ञान पोर्टल है। यहाँ देश-दुनिया की प्रमुख जानकारियाँ, महापुरुषों की जीवनी, इतिहास, विज्ञान, सामान्य ज्ञान और प्रैक्टिस सेट उपलब्ध कराए जाते हैं।</p>`
+      },
+      privacy: {
+        title: "🔒 गोपनीयता नीति (Privacy Policy)",
+        html: `<p>ज्ञानकोश पर आपकी गोपनीयता हमारे लिए अत्यंत महत्वपूर्ण है। जब आप Google से लॉगिन करते हैं, तो हम केवल आपका नाम, ईमेल और यूजर ID सुरक्षित रूप से उपयोग करते हैं।</p>`
+      },
+      disclaimer: {
+        title: "⚠️ अस्वीकरण (Disclaimer)",
+        html: `<p>इस वेबसाइट पर प्रकाशित सभी जानकारियाँ और प्रैक्टिस सेट केवल शैक्षिक उद्देश्य के लिए हैं। किसी भी त्रुटि या कॉपीराइट शिकायत के लिए तुरंत रिपोर्ट करें।</p>`
+      },
+      terms: {
+        title: "📜 नियम और शर्तें (Terms & Conditions)",
+        html: `<p>1. केवल लॉगिन यूजर ही नई कैटेगरी, लेख या संपर्क संदेश भेज सकते हैं।</p><p>2. एडमिन द्वारा पब्लिश किए जाने के बाद यूजर अपने लेख या कैटेगरी में बदलाव नहीं कर सकता।</p>`
+      }
+    };
+
+    // =========================================================================
+    // ⚡ USER & ADMIN ACTIONS
+    // =========================================================================
+    window.WikiApp = {
+      openModal(id) { document.getElementById(id).classList.add("open"); },
+      closeModal(id) { document.getElementById(id).classList.remove("open"); },
+
+      // Practice Set Actions
+      openPracticeSetup(articleId, sectionIdx) {
+        const a = state.articles.find(x => x.id === articleId);
+        if (!a || !a.sections || !a.sections[sectionIdx]) return;
+        const sec = a.sections[sectionIdx];
+        const parsed = parsePracticeSet(sec.rawQuestions || "");
+        if (!parsed.length) {
+          showToast("इस प्रैक्टिस सेट में कोई मान्य प्रश्न नहीं मिला।");
+          return;
+        }
+        stopPracticeTimer();
+        psState.articleId = a.id;
+        psState.sectionIdx = sectionIdx;
+        psState.title = sec.heading || a.title;
+        psState.allParsed = parsed;
+        psState.submitted = false;
+        psState.jumpOpen = false;
+        renderPracticeSetup();
+        this.openModal("practiceModal");
+      },
+
+      closePracticeModal() {
+        stopPracticeTimer();
+        this.closeModal("practiceModal");
+      },
+
+      switchPracticeLang() {
+        psState.lang = psState.lang === "hi" ? "en" : "hi";
+        if (psState.submitted) renderPracticeResult();
+        else if (psState.questions.length && psState.timerId) renderPracticeQuestion();
+        else renderPracticeSetup();
+      },
+
+      startPracticeTest() {
+        const maxQ = psState.allParsed.length;
+        const numQ = Math.min(maxQ, Math.max(1, parseInt(document.getElementById("psNumQ").value, 10) || maxQ));
+        const timeMin = Math.max(1, parseInt(document.getElementById("psTimeMin").value, 10) || 5);
+
+        const picked = shuffleArray(psState.allParsed).slice(0, numQ);
+        psState.questions = picked.map(item => {
+          const tagged = item.options.map((text, idx) => ({ text, isCorrect: idx === item.correctIndex }));
+          const shuffledOpts = shuffleArray(tagged);
+          return {
+            q: item.q,
+            options: shuffledOpts.map(o => o.text),
+            correctIndex: shuffledOpts.findIndex(o => o.isCorrect),
+            exp: item.exp
+          };
+        });
+
+        psState.answers = {};
+        psState.currentIdx = 0;
+        psState.submitted = false;
+        psState.jumpOpen = false;
+        psState.timeLeft = timeMin * 60;
+
+        stopPracticeTimer();
+        psState.timerId = setInterval(() => {
+          psState.timeLeft--;
+          const el = document.getElementById("psTimerDisplay");
+          if (el) el.textContent = "⏱️ " + formatTimer(Math.max(0, psState.timeLeft));
+          if (psState.timeLeft <= 0) this.submitPracticeTest(true);
+        }, 1000);
+
+        renderPracticeQuestion();
+      },
+
+      selectPracticeOption(optIdx) {
+        if (psState.submitted) return;
+        if (psState.answers[psState.currentIdx] === optIdx) {
+          delete psState.answers[psState.currentIdx];
+        } else {
+          psState.answers[psState.currentIdx] = optIdx;
+        }
+        renderPracticeQuestion();
+      },
+
+      movePracticeQ(step) {
+        const next = psState.currentIdx + step;
+        if (next >= 0 && next < psState.questions.length) {
+          psState.currentIdx = next;
+          renderPracticeQuestion();
+        }
+      },
+
+      toggleJumpGrid() {
+        psState.jumpOpen = !psState.jumpOpen;
+        const grid = document.getElementById("psJumpGrid");
+        if (grid) grid.classList.toggle("open", psState.jumpOpen);
+      },
+
+      jumpToQuestion(idx) {
+        psState.currentIdx = idx;
+        psState.jumpOpen = false;
+        renderPracticeQuestion();
+      },
+
+      reportPracticeQuestion(qIndex = psState.currentIdx) {
+        if (!state.user) {
+          showToast("रिपोर्ट करने के लिए कृपया लॉगिन करें।");
+          return this.openAuthModal();
+        }
+        const qObj = psState.questions[qIndex];
+        document.getElementById("reportArticleId").value = psState.articleId;
+        document.getElementById("reportArticleName").textContent = `प्रैक्टिस सेट: ${psState.title} (प्रश्न ${qIndex + 1})`;
+        document.getElementById("reportForm").reset();
+        document.getElementById("reportReason").value = qObj ? `प्रश्न: ${qObj.q}\nसमस्या: ` : "";
+        this.openModal("reportModal");
+      },
+
+      submitPracticeTest(auto = false) {
+        if (!auto && !confirm(psState.lang === "hi" ? "क्या आप टेस्ट सबमिट करना चाहते हैं?" : "Are you sure you want to submit the test?")) {
+          return;
+        }
+        stopPracticeTimer();
+        psState.submitted = true;
+        this.filterPracticeReview("all");
+      },
+
+      filterPracticeReview(filterType) {
+        psState.reviewFilter = filterType;
+        psState.reviewList = psState.questions
+          .map((qObj, origIdx) => ({ qObj, origIdx, userAns: psState.answers[origIdx] }))
+          .filter(item => {
+            if (filterType === "right") return item.userAns === item.qObj.correctIndex;
+            if (filterType === "wrong") return item.userAns !== undefined && item.userAns !== item.qObj.correctIndex;
+            if (filterType === "skipped") return item.userAns === undefined;
+            return true;
+          });
+        psState.reviewIdx = 0;
+        renderPracticeResult();
+      },
+
+      moveReviewQ(step) {
+        const next = psState.reviewIdx + step;
+        if (next >= 0 && next < psState.reviewList.length) {
+          psState.reviewIdx = next;
+          renderPracticeResult();
+        }
+      },
+
+      // Category Add / Edit / Approve / Delete (Modal-based so it never gets blocked)
+      openAddCategoryModal() {
+        if (!state.user) {
+          showToast("नई कैटेगरी बनाने के लिए कृपया पहले लॉगिन करें।");
+          return this.openAuthModal();
+        }
+        document.getElementById("editCatId").value = "";
+        document.getElementById("catManageTitle").textContent = "🏷️ नई कैटेगरी जोड़ें";
+        document.getElementById("catNameInput").value = "";
+        this.openModal("catManageModal");
+        setTimeout(() => document.getElementById("catNameInput").focus(), 60);
+      },
+
+      openEditCategoryModal(catId) {
+        const c = state.categories.find(x => x.id === catId);
+        if (!c) return;
+        if (!canUserModifyCategory(c)) {
+          showToast("⛔ एडमिन द्वारा पब्लिश होने के बाद आप इस कैटेगरी को एडिट नहीं कर सकते।");
+          return;
+        }
+        document.getElementById("editCatId").value = c.id;
+        document.getElementById("catManageTitle").textContent = "✏️ कैटेगरी का नाम बदलें";
+        document.getElementById("catNameInput").value = c.name;
+        this.openModal("catManageModal");
+        setTimeout(() => document.getElementById("catNameInput").focus(), 60);
+      },
+
+      async approveCategory(catId) {
+        if (!isAdmin()) return;
+        const c = state.categories.find(x => x.id === catId);
+        if (!c) return;
+        c.status = "approved";
+        await saveCategoriesToStorage();
+        renderUI();
+        renderAdminContent();
+        showToast(`✅ कैटेगरी "${c.name}" पब्लिश हो गई! अब केवल एडमिन ही इसे एडिट या डिलीट कर सकता है।`);
+      },
+
+      async deleteCategory(catId) {
+        const c = state.categories.find(x => x.id === catId);
+        if (!c) return;
+        if (!canUserModifyCategory(c)) {
+          showToast("⛔ एडमिन द्वारा पब्लिश होने के बाद आप इस कैटेगरी को डिलीट नहीं कर सकते।");
+          return;
+        }
+        state.categories = state.categories.filter(x => x.id !== catId);
+        if (state.selectedCategory === c.name) state.selectedCategory = "सभी";
+        await saveCategoriesToStorage();
+        renderUI();
+        if (isAdmin()) renderAdminContent();
+        showToast(`🗑️ कैटेगरी "${c.name}" डिलीट कर दी गई।`);
+      },
+
+      async replyContact(contactId) {
+        if (!isAdmin()) return;
+        const input = document.getElementById("reply_input_" + contactId);
+        if (!input) return;
+        const replyText = input.value.trim();
+        if (!replyText) return showToast("कृपया रिप्लाई लिखें।");
+        const c = state.contacts.find(x => x.id === contactId);
+        if (!c) return;
+        c.adminReply = replyText;
+
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "contacts", contactId), { adminReply: replyText });
+        } else {
+          saveDemoData();
+        }
+        renderAdminContent();
+        showToast("✅ रिप्लाई सफलतापूर्वक भेज दिया गया!");
+      },
+
+      async syncAllToFirebase() {
+        if (!isAdmin()) return;
+        const btn = document.getElementById("fbSyncBtn");
+        if (!isFirebaseConfigured) {
+          saveDemoData();
+          showToast("⚠️ अभी डेमो मोड है — लाइव Firebase में सुरक्षित करने के लिए कोड में अपना Firebase Config डालें।");
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "⏳ Firebase में सेव हो रहा है...";
+        try {
+          await saveCategoriesToStorage();
+          for (const a of state.articles) {
+            const { id, ...data } = a;
+            await setDoc(doc(db, "articles", id), data, { merge: true });
+          }
+          showToast("☁️✅ सारा डेटा Firebase में सुरक्षित अपडेट हो गया!");
+        } catch (err) {
+          showToast("❌ Firebase अपडेट त्रुटि: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "☁️⬆️ Firebase अपडेट";
+        }
+      },
+
+      toggleTextareaFullscreen(btn) {
+        const wrap = btn.closest(".textarea-wrap");
+        if (!wrap) return;
+        const isFs = wrap.classList.toggle("is-fullscreen");
+        btn.textContent = isFs ? "✕" : "⛶";
+        btn.title = isFs ? "फुल स्क्रीन बंद करें" : "फुल स्क्रीन चालू करें";
+        const ta = wrap.querySelector("textarea");
+        if (ta) ta.focus();
+      },
+
+      async handleNotifChoice(choice) {
+        document.getElementById("notifPrompt").classList.remove("show");
+        localStorage.setItem("gyankosh_notif_choice", choice);
+        if (choice === "allow") {
+          if ("Notification" in window) {
+            try {
+              const perm = await Notification.requestPermission();
+              if (perm === "granted") {
+                showToast("🔔 नोटिफिकेशन चालू हो गया है!");
+                new Notification("ज्ञानकोश (GyanKosh)", {
+                  body: "धन्यवाद! अब आपको नई जानकारियों के अपडेट मिलते रहेंगे।"
+                });
+              }
+            } catch (e) {}
+          }
+        }
+      },
+
+      addSectionField(heading = "", body = "") {
+        const container = document.getElementById("sectionsContainer");
+        const div = document.createElement("div");
+        div.className = "section-builder-item";
+        div.dataset.secType = "section";
+        div.innerHTML = `
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="text" class="sec-heading" maxlength="120" placeholder="उप-शीर्षक लिखें (उदा. गांधीजी की विदेश यात्राएँ)" value="${esc(heading)}" />
+            <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.section-builder-item').remove()">✕</button>
+          </div>
+          <div class="textarea-wrap">
+            <button type="button" class="fs-toggle-btn" onclick="WikiApp.toggleTextareaFullscreen(this)" title="फुल स्क्रीन चालू/बंद करें">⛶</button>
+            <textarea class="sec-body" maxlength="6000" placeholder="इस उप-शीर्षक के अंदर की पूरी जानकारी यहाँ लिखें...">${esc(body)}</textarea>
+          </div>
+        `;
+        container.appendChild(div);
+      },
+
+      addPracticeSectionField(heading = "", rawQuestions = "") {
+        const container = document.getElementById("sectionsContainer");
+        const div = document.createElement("div");
+        div.className = "section-builder-item ps-builder-item";
+        div.dataset.secType = "practice_set";
+        div.innerHTML = `
+          <div style="font-size:0.78rem; font-weight:700; color:#9d174d; margin-bottom:6px;">📝 प्रैक्टिस सेट सेक्शन (Q: / A) B) C) D) / Ans: / Exp:)</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="text" class="sec-heading" maxlength="120" placeholder="प्रैक्टिस सेट का नाम लिखें (उदा. संताली साहित्य प्रैक्टिस सेट — 01)" value="${esc(heading)}" />
+            <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.section-builder-item').remove()">✕</button>
+          </div>
+          <div class="textarea-wrap">
+            <button type="button" class="fs-toggle-btn" onclick="WikiApp.toggleTextareaFullscreen(this)" title="फुल स्क्रीन चालू/बंद करें">⛶</button>
+            <textarea class="sec-raw-questions" style="min-height:170px;" placeholder="Q: प्रश्न यहाँ लिखें?&#10;A) विकल्प 1&#10;B) विकल्प 2&#10;C) विकल्प 3&#10;D) विकल्प 4&#10;Ans: 1&#10;Exp: व्याख्या यहाँ लिखें...">${esc(rawQuestions)}</textarea>
+          </div>
+        `;
+        container.appendChild(div);
+      },
+
+      toggleAccordion(btn) {
+        btn.closest(".wiki-acc-item").classList.toggle("open");
+      },
+
+      openInfoModal(type) {
+        const page = INFO_PAGES[type];
+        if (!page) return;
+        document.getElementById("infoModalTitle").textContent = page.title;
+        document.getElementById("infoModalBody").innerHTML = page.html;
+        this.openModal("infoModal");
+      },
+
+      openContactModal() {
+        if (!state.user) {
+          showToast("संपर्क करने के लिए कृपया पहले लॉगिन करें।");
+          return this.openAuthModal();
+        }
+        document.getElementById("contactForm").reset();
+        document.getElementById("contactName").value = state.user.displayName || "";
+        document.getElementById("contactEmail").value = state.user.email || "";
+
+        const myContacts = state.contacts.filter(c => c.userUid === state.user.uid || c.email === state.user.email);
+        const histEl = document.getElementById("userContactHistory");
+        if (myContacts.length > 0) {
+          histEl.innerHTML = `
+            <h4 style="font-size:0.9rem; margin-bottom:8px; border-top:1px solid var(--border); padding-top:12px;">📩 आपके भेजे गए संदेश और एडमिन का रिप्लाई:</h4>
+            ${myContacts.map(c => `
+              <div class="admin-item" style="padding:10px;">
+                <p style="font-size:0.86rem;"><strong>आपका संदेश:</strong> ${esc(c.message)}</p>
+                ${c.adminReply
+                  ? `<div class="admin-reply-box"><strong>🛡️ एडमिन का रिप्लाई:</strong> ${esc(c.adminReply)}</div>`
+                  : `<p style="font-size:0.76rem; color:var(--muted); margin-top:4px;">⏳ एडमिन के रिप्लाई की प्रतीक्षा है...</p>`
+                }
+              </div>
+            `).join("")}
+          `;
+        } else {
+          histEl.innerHTML = "";
+        }
+        this.openModal("contactModal");
+      },
+
+      resetFilters() {
+        state.selectedCategory = "सभी";
+        state.searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        renderUI();
+      },
+
+      openAuthModal() { this.openModal("authModal"); },
+
+      async loginWithGoogle() {
+        if (!isFirebaseConfigured) {
+          showToast("पहले कोड में Firebase Config डालें या नीचे Demo Login चुनें।");
+          return;
+        }
+        try {
+          await signInWithPopup(auth, googleProvider);
+          this.closeModal("authModal");
+          showToast("✅ Google से सफल लॉगिन!");
+        } catch (err) {
+          showToast("लॉगिन त्रुटि: " + err.message);
+        }
+      },
+
+      demoLogin(role) {
+        state.user = role === "admin"
+          ? { uid: "admin_demo", displayName: "एडमिन (आप)", email: ADMIN_EMAIL, role: "admin" }
+          : { uid: "user_demo_fixed", displayName: "अमित कुमार", email: "amit@demo.com", role: "user" };
+        this.closeModal("authModal");
+        showToast(role === "admin" ? "🛡️ एडमिन मोड में लॉगिन हो गया!" : "👤 यूजर मोड में लॉगिन हो गया!");
+        renderUI();
+      },
+
+      async logout() {
+        if (isFirebaseConfigured && auth) await signOut(auth);
+        state.user = null;
+        this.closeModal("authModal");
+        showToast("लॉगआउट हो गया।");
+        renderUI();
+      },
+
+      openWriteModal() {
+        if (!state.user) {
+          showToast("कृपया जानकारी लिखने से पहले लॉगिन करें।");
+          return this.openAuthModal();
+        }
+        wasLargeTextPasted = false;
+        document.getElementById("editArticleId").value = "";
+        document.getElementById("writeModalTitle").textContent = "✍️ नई जानकारी साझा करें";
+        document.getElementById("artSubmitBtn").textContent = isAdmin() ? "🚀 सीधे पब्लिश करें (एडमिन)" : "🚀 पोस्ट करें";
+        document.getElementById("articleForm").reset();
+        renderCategories();
+        document.getElementById("sectionsContainer").innerHTML = "";
+        this.openModal("writeModal");
+      },
+
+      renderAuthorRatingBox(a) {
+        const box = document.getElementById("readAuthorRating");
+        const rStats = getAuthorRatingStats(a);
+        const uid = state.user?.uid;
+        const myRating = (uid && a.authorRatings && a.authorRatings[uid]) ? a.authorRatings[uid] : 0;
+
+        box.innerHTML = `
+          <div>
+            <strong style="font-size:0.9rem; color:#92400e;">⭐ लेखक (${esc(a.authorName)}) को स्टार दें:</strong>
+            <div style="font-size:0.8rem; color:#78350f;">
+              औसत रेटिंग: <strong>${rStats.count ? `${rStats.avg} / 5 (${rStats.count} वोट)` : "अभी कोई रेटिंग नहीं"}</strong>
+            </div>
+          </div>
+          <div class="star-buttons">
+            ${[1, 2, 3, 4, 5].map(n => `
+              <button type="button" class="star-btn ${n <= myRating ? 'active' : ''}" onclick="WikiApp.rateAuthor('${esc(a.id)}', ${n})" title="${n} स्टार दें">★</button>
+            `).join("")}
+          </div>
+        `;
+      },
+
+      async rateAuthor(articleId, stars) {
+        if (!state.user) {
+          showToast("लेखक को स्टार देने के लिए कृपया लॉगिन करें।");
+          return this.openAuthModal();
+        }
+        const a = state.articles.find(x => x.id === articleId);
+        if (!a) return;
+        a.authorRatings = a.authorRatings || {};
+        a.authorRatings[state.user.uid] = stars;
+
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "articles", articleId), { [`authorRatings.${state.user.uid}`]: stars });
+          await fetchAllData();
+        } else {
+          saveDemoData();
+          renderUI();
+        }
+        const updated = state.articles.find(x => x.id === articleId);
+        if (updated) this.renderAuthorRatingBox(updated);
+        showToast(`⭐ आपने लेखक को ${stars} स्टार दिए! धन्यवाद।`);
+      },
+
+      renderCommentsSection(a) {
+        const area = document.getElementById("readCommentsArea");
+        const comments = [...(a.comments || [])].sort((x, y) => {
+          if (x.pinned && !y.pinned) return -1;
+          if (!x.pinned && y.pinned) return 1;
+          return (y.createdAt || 0) - (x.createdAt || 0);
+        });
+
+        area.innerHTML = `
+          <div class="comments-heading">💬 कमेंट्स (${comments.length})</div>
+          <form class="comment-form-row" onsubmit="WikiApp.addComment(event, '${esc(a.id)}')">
+            <input type="text" id="newCommentInput" maxlength="500" placeholder="इस जानकारी पर अपना कमेंट लिखें..." required />
+            <button type="submit" class="btn btn-primary btn-sm">भेजें</button>
+          </form>
+          ${comments.length === 0 ? `<p style="font-size:0.86rem; color:var(--muted);">अभी कोई कमेंट नहीं है। पहला कमेंट आप करें!</p>` : ""}
+          ${comments.map(c => `
+            <div class="comment-item ${c.pinned ? 'pinned' : ''}">
+              ${c.pinned ? `<div class="pin-badge">📌 एडमिन द्वारा पिन किया गया</div>` : ""}
+              <div class="card-meta" style="margin-bottom:4px;">
+                <strong>👤 ${esc(c.authorName)}</strong>
+                ${isAdmin() ? `
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.74rem;" onclick="WikiApp.togglePinComment('${esc(a.id)}', '${esc(c.id)}')">
+                      ${c.pinned ? "📌 अनपिन" : "📌 पिन करें"}
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" style="padding:3px 8px; font-size:0.74rem;" onclick="WikiApp.replyToComment('${esc(a.id)}', '${esc(c.id)}')">
+                      ↩️ रिप्लाई
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" style="padding:3px 8px; font-size:0.74rem;" onclick="WikiApp.deleteComment('${esc(a.id)}', '${esc(c.id)}')">
+                      🗑️
+                    </button>
+                  </div>
+                ` : ""}
+              </div>
+              <p style="font-size:0.92rem; color:var(--text);">${esc(c.text)}</p>
+              ${c.adminReply ? `
+                <div class="admin-reply-box">
+                  <strong>🛡️ एडमिन का रिप्लाई:</strong> ${esc(c.adminReply)}
+                </div>
+              ` : ""}
+            </div>
+          `).join("")}
+        `;
+      },
+
+      async addComment(e, articleId) {
+        e.preventDefault();
+        if (!state.user) {
+          showToast("कमेंट करने के लिए कृपया लॉगिन करें।");
+          return this.openAuthModal();
+        }
+        const input = document.getElementById("newCommentInput");
+        const text = input.value.trim();
+        if (!text) return;
+        const a = state.articles.find(x => x.id === articleId);
+        if (!a) return;
+        a.comments = a.comments || [];
+        a.comments.unshift({
+          id: "cmt_" + Date.now(),
+          authorName: state.user.displayName,
+          authorUid: state.user.uid,
+          text,
+          pinned: false,
+          adminReply: "",
+          createdAt: Date.now()
+        });
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "articles", articleId), { comments: a.comments });
+        } else {
+          saveDemoData();
+        }
+        this.renderCommentsSection(a);
+        showToast("💬 आपका कमेंट पोस्ट हो गया!");
+      },
+
+      async togglePinComment(articleId, commentId) {
+        if (!isAdmin()) return;
+        const a = state.articles.find(x => x.id === articleId);
+        if (!a) return;
+        const c = (a.comments || []).find(x => x.id === commentId);
+        if (!c) return;
+        c.pinned = !c.pinned;
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "articles", articleId), { comments: a.comments });
+        } else {
+          saveDemoData();
+        }
+        this.renderCommentsSection(a);
+      },
+
+      async replyToComment(articleId, commentId) {
+        if (!isAdmin()) return;
+        const a = state.articles.find(x => x.id === articleId);
+        if (!a) return;
+        const c = (a.comments || []).find(x => x.id === commentId);
+        if (!c) return;
+        const reply = prompt("इस कमेंट का एडमिन रिप्लाई लिखें:", c.adminReply || "");
+        if (reply === null) return;
+        c.adminReply = reply.trim();
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "articles", articleId), { comments: a.comments });
+        } else {
+          saveDemoData();
+        }
+        this.renderCommentsSection(a);
+      },
+
+      async deleteComment(articleId, commentId) {
+        if (!isAdmin()) return;
+        const a = state.articles.find(x => x.id === articleId);
+        if (!a) return;
+        a.comments = (a.comments || []).filter(x => x.id !== commentId);
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "articles", articleId), { comments: a.comments });
+        } else {
+          saveDemoData();
+        }
+        this.renderCommentsSection(a);
+      },
+
+      openReadModal(id, expandIndex = -1) {
+        const a = state.articles.find(x => x.id === id);
+        if (!a) return;
+        const canModify = canUserModifyArticle(a);
+        document.getElementById("readTitle").textContent = a.title;
+        document.getElementById("readPreviewNotice").style.display = a.status === "pending" ? "block" : "none";
+
+        document.getElementById("readMeta").innerHTML = `
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="tag">${esc(a.category)}</span>
+            ${a.isAdminPost ? `<span class="admin-post-badge">🛡️ आधिकारिक एडमिन लेख</span>` : ""}
+            ${a.status === "approved" ? `<span class="verified-badge">✅ सत्यापित</span>` : `<span class="pending-badge">⏳ एडमिन रिव्यू में</span>`}
+          </div>
+          <span>लेखक: <strong>${esc(a.authorName)}</strong> ${a.source ? `| स्रोत: ${esc(a.source)}` : ""}</span>
+        `;
+        document.getElementById("readBody").textContent = a.content;
+
+        const secArea = document.getElementById("readSectionsArea");
+        const sections = a.sections || [];
+        if (sections.length > 0) {
+          secArea.style.display = "block";
+          secArea.innerHTML = `
+            <div class="wiki-sections-heading">📑 विस्तृत जानकारियाँ और प्रैक्टिस सेट (क्लिक करें)</div>
+            ${sections.map((s, idx) => {
+              if (s.type === "practice_set") {
+                const qCount = parsePracticeSet(s.rawQuestions || "").length;
+                return `
+                  <div class="wiki-acc-item" style="border-color:#f9a8d4; background:#fdf2f8;">
+                    <button type="button" class="wiki-acc-header" style="background:#fdf2f8; color:#9d174d;" onclick="WikiApp.openPracticeSetup('${esc(a.id)}', ${idx})">
+                      <span>📝 ${esc(s.heading)} (${qCount} प्रश्न)</span>
+                      <span class="btn btn-primary btn-sm" style="pointer-events:none;">🚀 टेस्ट दें</span>
+                    </button>
+                  </div>
+                `;
+              }
+              return `
+                <div class="wiki-acc-item ${idx === expandIndex ? 'open' : ''}">
+                  <button type="button" class="wiki-acc-header" onclick="WikiApp.toggleAccordion(this)">
+                    <span>📌 ${esc(s.heading)}</span>
+                    <span class="wiki-acc-arrow">▼</span>
+                  </button>
+                  <div class="wiki-acc-body">${esc(s.body)}</div>
+                </div>
+              `;
+            }).join("")}
+          `;
+        } else {
+          secArea.style.display = "none";
+          secArea.innerHTML = "";
+        }
+
+        this.renderAuthorRatingBox(a);
+
+        document.getElementById("readFooter").innerHTML = `
+          <div class="vote-group">
+            <button class="vote-btn" onclick="WikiApp.vote('${esc(a.id)}', 'like')">👍 लाइक (${a.likedBy?.length || 0})</button>
+            <button class="vote-btn" onclick="WikiApp.vote('${esc(a.id)}', 'dislike')">👎 डिसलाइक (${a.dislikedBy?.length || 0})</button>
+          </div>
+          <div class="vote-group">
+            ${canModify ? `
+              <button class="btn btn-primary btn-sm" onclick="WikiApp.closeModal('readModal'); WikiApp.editArticle('${esc(a.id)}')">✏️ एडिट</button>
+              <button class="btn btn-danger btn-sm" onclick="WikiApp.closeModal('readModal'); WikiApp.deleteArticle('${esc(a.id)}')">🗑️ डिलीट</button>
+            ` : ""}
+            <button class="btn btn-danger btn-sm" onclick="WikiApp.closeModal('readModal'); WikiApp.openReportModal('${esc(a.id)}')">🚩 रिपोर्ट / कॉपीराइट</button>
+          </div>
+        `;
+
+        this.renderCommentsSection(a);
+        this.openModal("readModal");
+      },
+
+      async vote(id, type) {
+        if (!state.user) {
+          showToast("लाइक या डिसलाइक करने के लिए लॉगिन करें।");
+          return this.openAuthModal();
+        }
+        const a = state.articles.find(x => x.id === id);
+        if (!a) return;
+        const uid = state.user.uid;
+        a.likedBy = a.likedBy || [];
+        a.dislikedBy = a.dislikedBy || [];
+
+        const alreadyLiked = a.likedBy.includes(uid);
+        const alreadyDisliked = a.dislikedBy.includes(uid);
+
+        if (isFirebaseConfigured) {
+          const ref = doc(db, "articles", id);
+          if (type === "like") {
+            await updateDoc(ref, {
+              likedBy: alreadyLiked ? arrayRemove(uid) : arrayUnion(uid),
+              dislikedBy: arrayRemove(uid)
+            });
+          } else {
+            await updateDoc(ref, {
+              dislikedBy: alreadyDisliked ? arrayRemove(uid) : arrayUnion(uid),
+              likedBy: arrayRemove(uid)
+            });
+          }
+          await fetchAllData();
+        } else {
+          if (type === "like") {
+            a.dislikedBy = a.dislikedBy.filter(u => u !== uid);
+            a.likedBy = alreadyLiked ? a.likedBy.filter(u => u !== uid) : [...a.likedBy, uid];
+          } else {
+            a.likedBy = a.likedBy.filter(u => u !== uid);
+            a.dislikedBy = alreadyDisliked ? a.dislikedBy.filter(u => u !== uid) : [...a.dislikedBy, uid];
+          }
+          saveDemoData();
+          renderUI();
+        }
+      },
+
+      openReportModal(id) {
+        if (!state.user) {
+          showToast("रिपोर्ट करने के लिए कृपया लॉगिन करें।");
+          return this.openAuthModal();
+        }
+        const a = state.articles.find(x => x.id === id);
+        if (!a) return;
+        document.getElementById("reportArticleId").value = a.id;
+        document.getElementById("reportArticleName").textContent = "लेख: " + a.title;
+        document.getElementById("reportForm").reset();
+        this.openModal("reportModal");
+      },
+
+      openFeedbackModal() {
+        document.getElementById("feedbackForm").reset();
+        this.openModal("feedbackModal");
+      },
+
+      openAdminModal() {
+        if (!isAdmin()) return;
+        this.openModal("adminModal");
+        renderAdminContent();
+      },
+
+      switchAdminTab(tab, btn) {
+        state.activeAdminTab = tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAdminContent();
+      },
+
+      async approveArticle(id) {
+        if (!isAdmin()) return;
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "articles", id), { status: "approved" });
+          await fetchAllData();
+        } else {
+          const a = state.articles.find(x => x.id === id);
+          if (a) a.status = "approved";
+          saveDemoData();
+          renderUI();
+        }
+        renderAdminContent();
+        showToast("✅ पब्लिश हो गया!");
+      },
+
+      editArticle(id) {
+        const a = state.articles.find(x => x.id === id);
+        if (!a) return;
+        if (!canUserModifyArticle(a)) {
+          showToast("⛔ पब्लिश होने के बाद आप इसमें छेड़छाड़ नहीं कर सकते।");
+          return;
+        }
+        wasLargeTextPasted = false;
+        this.closeModal("adminModal");
+        renderCategories();
+        document.getElementById("editArticleId").value = a.id;
+        document.getElementById("writeModalTitle").textContent = isAdmin() ? "✏️ एडमिन एडिट" : "✏️ अपना पोस्ट एडिट करें";
+        document.getElementById("artSubmitBtn").textContent = "💾 बदलाव सेव करें";
+        document.getElementById("artTitle").value = a.title;
+        document.getElementById("artCategory").value = a.category;
+        document.getElementById("artContent").value = a.content || "";
+        document.getElementById("artSource").value = a.source || "";
+
+        document.getElementById("sectionsContainer").innerHTML = "";
+        (a.sections || []).forEach(s => {
+          if (s.type === "practice_set") {
+            this.addPracticeSectionField(s.heading, s.rawQuestions || "");
+          } else {
+            this.addSectionField(s.heading, s.body || "");
+          }
+        });
+
+        this.openModal("writeModal");
+      },
+
+      async deleteArticle(id, reportId = null, copyrightId = null) {
+        const a = state.articles.find(x => x.id === id);
+        if (!a) return;
+        if (!canUserModifyArticle(a)) {
+          showToast("⛔ पब्लिश होने के बाद आप इसे डिलीट नहीं कर सकते।");
+          return;
+        }
+        if (!confirm("क्या आप वाकई इसे हमेशा के लिए डिलीट करना चाहते हैं?")) return;
+
+        if (isFirebaseConfigured) {
+          await deleteDoc(doc(db, "articles", id));
+          if (reportId && isAdmin()) await updateDoc(doc(db, "reports", reportId), { status: "resolved" });
+          if (copyrightId && isAdmin()) await updateDoc(doc(db, "copyrightAlerts", copyrightId), { status: "resolved" });
+          await fetchAllData();
+        } else {
+          state.articles = state.articles.filter(x => x.id !== id);
+          if (reportId && isAdmin()) {
+            const r = state.reports.find(x => x.id === reportId);
+            if (r) r.status = "resolved";
+          }
+          if (copyrightId && isAdmin()) {
+            const c = state.copyrightAlerts.find(x => x.id === copyrightId);
+            if (c) c.status = "resolved";
+          }
+          saveDemoData();
+          renderUI();
+        }
+        if (isAdmin()) renderAdminContent();
+        showToast("🗑️ डिलीट कर दिया गया।");
+      },
+
+      async dismissReport(reportId) {
+        if (!isAdmin()) return;
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "reports", reportId), { status: "resolved" });
+          await fetchAllData();
+        } else {
+          const r = state.reports.find(x => x.id === reportId);
+          if (r) r.status = "resolved";
+          saveDemoData();
+          renderUI();
+        }
+        renderAdminContent();
+      },
+
+      async resolveCopyright(copyrightId) {
+        if (!isAdmin()) return;
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "copyrightAlerts", copyrightId), { status: "resolved" });
+          await fetchAllData();
+        } else {
+          const c = state.copyrightAlerts.find(x => x.id === copyrightId);
+          if (c) c.status = "resolved";
+          saveDemoData();
+          renderUI();
+        }
+        renderAdminContent();
+      }
+    };
+
+    // =========================================================================
+    // 📝 FORM SUBMISSIONS
+    // =========================================================================
+
+    // Category Add / Edit Form Submit
+    document.getElementById("catManageForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.user) return;
+      const editCatId = document.getElementById("editCatId").value;
+      const clean = document.getElementById("catNameInput").value.trim();
+      if (!clean) return;
+
+      if (editCatId) {
+        const c = state.categories.find(x => x.id === editCatId);
+        if (!c || !canUserModifyCategory(c)) {
+          showToast("⛔ एडमिन द्वारा पब्लिश होने के बाद आप इस कैटेगरी को एडिट नहीं कर सकते।");
+          WikiApp.closeModal("catManageModal");
+          return;
+        }
+        if (state.categories.some(x => x.id !== editCatId && x.name.toLowerCase() === clean.toLowerCase())) {
+          showToast("यह कैटेगरी नाम पहले से मौजूद है।");
+          return;
+        }
+        const oldName = c.name;
+        c.name = clean;
+        state.articles.forEach(a => { if (a.category === oldName) a.category = clean; });
+        if (state.selectedCategory === oldName) state.selectedCategory = clean;
+        await saveCategoriesToStorage();
+        if (!isFirebaseConfigured) saveDemoData();
+        WikiApp.closeModal("catManageModal");
+        renderUI();
+        if (isAdmin()) renderAdminContent();
+        showToast("✅ कैटेगरी का नाम अपडेट हो गया!");
+        return;
+      }
+
+      if (state.categories.some(c => c.name.toLowerCase() === clean.toLowerCase())) {
+        showToast("यह कैटेगरी पहले से मौजूद है।");
+        return;
+      }
+
+      const newCat = {
+        id: "cat_" + Date.now(),
+        name: clean,
+        authorUid: state.user.uid,
+        authorName: state.user.displayName,
+        status: isAdmin() ? "approved" : "pending"
+      };
+      state.categories.push(newCat);
+      await saveCategoriesToStorage();
+      WikiApp.closeModal("catManageModal");
+      renderUI();
+      if (isAdmin()) renderAdminContent();
+      showToast(isAdmin() ? `✅ कैटेगरी "${clean}" पब्लिश हो गई!` : `✅ कैटेगरी "${clean}" जुड़ गई! एडमिन पब्लिश करने तक आप इसे एडिट या डिलीट कर सकते हैं।`);
+    });
+
+    function collectSections() {
+      const items = document.querySelectorAll("#sectionsContainer .section-builder-item");
+      const list = [];
+      for (const item of items) {
+        const secType = item.dataset.secType || "section";
+        const heading = item.querySelector(".sec-heading").value.trim();
+        if (secType === "practice_set") {
+          const rawQuestions = item.querySelector(".sec-raw-questions").value.trim();
+          if (heading && rawQuestions) {
+            if (!parsePracticeSet(rawQuestions).length) {
+              showToast(`❌ प्रैक्टिस सेट "${heading}" में प्रश्न Q: / A) B) C) D) / Ans: फॉर्मेट में लिखें।`);
+              return null;
+            }
+            list.push({ type: "practice_set", heading, rawQuestions });
+          }
+        } else {
+          const body = item.querySelector(".sec-body").value.trim();
+          if (heading && body) {
+            list.push({ type: "section", heading, body });
+          }
+        }
+      }
+      return list;
+    }
+
+    async function createCopyrightAlert(articleId, articleTitle, reason, detectedBy) {
+      const alertData = {
+        articleId, articleTitle, reason, detectedBy,
+        status: "open",
+        createdAt: isFirebaseConfigured ? serverTimestamp() : Date.now()
+      };
+      if (isFirebaseConfigured) {
+        await addDoc(collection(db, "copyrightAlerts"), alertData);
+      } else {
+        state.copyrightAlerts.unshift({ id: "cp_" + Date.now(), ...alertData });
+      }
+    }
+
+    document.getElementById("articleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.user) return;
+
+      const editId = document.getElementById("editArticleId").value;
+      const title = document.getElementById("artTitle").value.trim();
+      const category = document.getElementById("artCategory").value;
+      const content = document.getElementById("artContent").value.trim();
+      const source = document.getElementById("artSource").value.trim();
+      const sections = collectSections();
+      if (sections === null) return;
+
+      const combinedText = content + " " + sections.map(s => (s.heading || "") + " " + (s.body || "") + " " + (s.rawQuestions || "")).join(" ");
+      const copyrightRisks = isAdmin() ? [] : detectCopyrightRisk(combinedText);
+      const hasCopyrightRisk = copyrightRisks.length > 0;
+
+      if (editId) {
+        const existing = state.articles.find(x => x.id === editId);
+        if (!existing || !canUserModifyArticle(existing)) {
+          showToast("⛔ आपको इसे एडिट करने की अनुमति नहीं है।");
+          return;
+        }
+        const updatePayload = {
+          title, category, content, sections, source,
+          copyrightFlag: hasCopyrightRisk,
+          status: isAdmin() ? "approved" : "pending"
+        };
+
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "articles", editId), updatePayload);
+          if (hasCopyrightRisk) await createCopyrightAlert(editId, title, copyrightRisks.join(" | "), "ऑटो-डिटेक्टर");
+          await fetchAllData();
+        } else {
+          Object.assign(existing, updatePayload);
+          if (hasCopyrightRisk) await createCopyrightAlert(editId, title, copyrightRisks.join(" | "), "ऑटो-डिटेक्टर");
+          saveDemoData();
+          renderUI();
+        }
+        WikiApp.closeModal("writeModal");
+        showToast("✅ अपडेट हो गया!");
+        return;
+      }
+
+      const newArticle = {
+        title, category, content, sections, source,
+        authorName: state.user.displayName,
+        authorUid: state.user.uid,
+        isAdminPost: isAdmin(),
+        copyrightFlag: hasCopyrightRisk,
+        status: isAdmin() ? "approved" : "pending",
+        likedBy: [],
+        dislikedBy: [],
+        authorRatings: {},
+        comments: [],
+        createdAt: isFirebaseConfigured ? serverTimestamp() : Date.now()
+      };
+
+      if (isFirebaseConfigured) {
+        const docRef = await addDoc(collection(db, "articles"), newArticle);
+        if (hasCopyrightRisk) await createCopyrightAlert(docRef.id, title, copyrightRisks.join(" | "), "ऑटो कॉपीराइट सिस्टम");
+        await fetchAllData();
+      } else {
+        const newId = "art_" + Date.now();
+        state.articles.unshift({ id: newId, ...newArticle });
+        if (hasCopyrightRisk) await createCopyrightAlert(newId, title, copyrightRisks.join(" | "), "ऑटो कॉपीराइट सिस्टम");
+        saveDemoData();
+        renderUI();
+      }
+
+      WikiApp.closeModal("writeModal");
+      showToast("✅ लेख पोस्ट हो गया!");
+    });
+
+    document.getElementById("reportForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const articleId = document.getElementById("reportArticleId").value;
+      const reportType = document.getElementById("reportType").value;
+      const reason = document.getElementById("reportReason").value.trim();
+      const a = state.articles.find(x => x.id === articleId);
+      const articleTitle = a ? a.title : "अज्ञात लेख";
+
+      if (reportType === "copyright") {
+        await createCopyrightAlert(articleId, articleTitle, reason, `यूजर रिपोर्ट (${state.user.displayName})`);
+        if (!isFirebaseConfigured) { saveDemoData(); renderUI(); }
+        WikiApp.closeModal("reportModal");
+        showToast("⚠️ कॉपीराइट अलर्ट तुरंत एडमिन को भेज दिया गया है!");
+        return;
+      }
+
+      const reportData = {
+        articleId, articleTitle, reportType, reason,
+        reporterName: state.user.displayName,
+        reporterUid: state.user.uid,
+        status: "open",
+        createdAt: isFirebaseConfigured ? serverTimestamp() : Date.now()
+      };
+
+      if (isFirebaseConfigured) {
+        await addDoc(collection(db, "reports"), reportData);
+      } else {
+        state.reports.unshift({ id: "rep_" + Date.now(), ...reportData });
+        saveDemoData();
+        renderUI();
+      }
+      WikiApp.closeModal("reportModal");
+      showToast("🚩 आपकी रिपोर्ट एडमिन को भेज दी गई है। धन्यवाद!");
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.user) {
+        showToast("संपर्क करने के लिए कृपया लॉगिन करें।");
+        return WikiApp.openAuthModal();
+      }
+      const contactData = {
+        userUid: state.user.uid,
+        name: document.getElementById("contactName").value.trim(),
+        email: document.getElementById("contactEmail").value.trim(),
+        message: document.getElementById("contactMsg").value.trim(),
+        adminReply: "",
+        createdAt: isFirebaseConfigured ? serverTimestamp() : Date.now()
+      };
+      if (isFirebaseConfigured) {
+        await addDoc(collection(db, "contacts"), contactData);
+        await fetchAllData();
+      } else {
+        state.contacts.unshift({ id: "ct_" + Date.now(), ...contactData });
+        saveDemoData();
+        renderUI();
+      }
+      WikiApp.closeModal("contactModal");
+      showToast("📩 आपका संदेश एडमिन को भेज दिया गया है।");
+    });
+
+    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fbData = {
+        userName: state.user ? state.user.displayName : "अतिथि (Guest)",
+        message: document.getElementById("feedbackText").value.trim(),
+        createdAt: isFirebaseConfigured ? serverTimestamp() : Date.now()
+      };
+      if (isFirebaseConfigured) {
+        await addDoc(collection(db, "feedbacks"), fbData);
+      } else {
+        state.feedbacks.unshift({ id: "fb_" + Date.now(), ...fbData });
+        saveDemoData();
+        renderUI();
+      }
+      WikiApp.closeModal("feedbackModal");
+      showToast("💬 आपका फीडबैक मिल गया है। धन्यवाद!");
+    });
+
+    // Search & Category Listeners
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value.trim();
+      renderUI();
+    });
+
+    document.getElementById("categoryBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      state.selectedCategory = btn.dataset.cat;
+      renderUI();
+    });
+
+    // Show Notification Prompt (Deny / Allow) after 5 seconds
+    setTimeout(() => {
+      if (!localStorage.getItem("gyankosh_notif_choice")) {
+        document.getElementById("notifPrompt").classList.add("show");
+      }
+    }, 5000);
+
+    // Init
+    if (isFirebaseConfigured) {
+      onAuthStateChanged(auth, async (u) => {
+        state.user = u ? { uid: u.uid, displayName: u.displayName || "User", email: u.email } : null;
+        await fetchAllData();
+      });
+    } else {
+      fetchAllData();
+    }
+  </script>
+</body>
+</html>
